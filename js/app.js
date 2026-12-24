@@ -1,0 +1,77 @@
+import { EVENT_DATA } from "./data.js?v=14";
+import { EVENT_META, STAGE_CONFIG } from "./config.js?v=14";
+import { renderOverview } from "./tabs/overview.js?v=14";
+import { renderStages } from "./tabs/stages.js?v=14";
+import { renderMeta } from "./tabs/meta.js?v=14";
+import { renderLeaderboard, renderRuns } from "./tabs/tables.js?v=14";
+
+import { renderFinder } from "./tabs/finder.js?v=14";
+
+import { renderCharacters } from "./tabs/characters.js?v=14";
+
+// Init static metadata
+document.getElementById("page-title").textContent = EVENT_META.title;
+// participation
+const { guildSize, days: eventDays, triesPerDay } = EVENT_META;
+const maxRuns = guildSize * triesPerDay * eventDays;
+const players = new Set(EVENT_DATA.map((r) => r.p)).size;
+const lastRound = Math.max(...EVENT_DATA.map((r) => r.r));
+document.getElementById("page-subtitle").textContent =
+  `${lastRound} Rounds · ${EVENT_DATA.length}/${maxRuns} Runs (${Math.round((EVENT_DATA.length / maxRuns) * 100)}%) · ${players}/${guildSize} Players`;
+document.getElementById("hp-disclaimer").textContent = EVENT_META.hpDisclaimer;
+document.getElementById("reset-note").textContent = EVENT_META.resetNote;
+const tzBadge = document.getElementById("tz-badge");
+if (tzBadge) tzBadge.textContent = EVENT_META.timezoneLabel || "CET (UTC+1)";
+
+// Populate shared filter dropdowns
+const days = [...new Set(EVENT_DATA.map((d) => d.d))].sort((a, b) => a - b);
+const bosses = [...new Set(EVENT_DATA.map((d) => d.b))].sort();
+
+["meta-boss-filter", "lb-boss-filter", "run-boss-filter"].forEach((id) => {
+  const el = document.getElementById(id);
+  bosses.forEach((b) => el.add(new Option(STAGE_CONFIG[b]?.displayName || b, b)));
+});
+["lb-day-filter", "run-day-filter"].forEach((id) => {
+  const el = document.getElementById(id);
+  days.forEach((d) => el.add(new Option(`Day ${d}`, d)));
+});
+
+// Navigation
+document.querySelectorAll(".tab-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+    document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === `tab-${btn.dataset.tab}`));
+  });
+});
+
+// Table filters
+["player-search", "lb-boss-filter", "lb-day-filter", "lb-kill-filter"].forEach((id) =>
+  document.getElementById(id).addEventListener("input", renderLeaderboard)
+);
+document.getElementById("lb-reset").addEventListener("click", () => {
+  document.getElementById("player-search").value = "";
+  document.getElementById("lb-boss-filter").value = "all";
+  document.getElementById("lb-day-filter").value = "all";
+  document.getElementById("lb-kill-filter").value = "all";
+  renderLeaderboard();
+});
+
+["run-boss-filter", "run-day-filter", "run-kill-filter", "run-search"].forEach((id) =>
+  document.getElementById(id).addEventListener("input", renderRuns)
+);
+document.getElementById("run-reset").addEventListener("click", () => {
+  document.getElementById("run-boss-filter").value = "all";
+  document.getElementById("run-day-filter").value = "all";
+  document.getElementById("run-kill-filter").value = "all";
+  document.getElementById("run-search").value = "";
+  renderRuns();
+});
+
+// Initial render
+renderOverview();
+renderStages();
+renderFinder();
+renderCharacters();
+renderMeta();
+renderLeaderboard();
+renderRuns();

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Blazing Onslaught 4 · Guild Event Archive</title>
+  <link rel="stylesheet" href="css/styles.css?v=14" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="brand-dot"></span> Guild Event Archive</div>
+      <nav class="nav-tabs">
+        <button class="tab-btn active" data-tab="overview">Overview</button>
+        <button class="tab-btn" data-tab="finder">Teams &amp; Bosses</button>
+        <button class="tab-btn" data-tab="characters">Characters</button>
+        <button class="tab-btn" data-tab="meta">Meta</button>
+        <button class="tab-btn" data-tab="players">Leaderboard</button>
+        <button class="tab-btn" data-tab="runs">Run Log</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1 id="page-title">Blazing Onslaught 4</h1>
+        <p class="hero-sub" id="page-subtitle"></p>
+      </div>
+    </section>
+
+    <!-- OVERVIEW -->
+    <section id="tab-overview" class="tab-panel active">
+      <div class="insights-grid" id="insights-container"></div>
+
+      <div class="grid-2 align-start">
+        <div class="card">
+          <div class="card-header">
+            <h2>Average Damage by Boss</h2>
+            <span class="card-note">Mean damage per run (fair comparison regardless of hit count)</span>
+          </div>
+          <div class="chart-wrap"><canvas id="chart-boss-avg"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Guild Rankings</h2>
+              <span class="card-note" id="top-list-note">Top 5 by total damage dealt</span>
+            </div>
+            <button class="btn-ghost" id="toggle-all-players">Show all</button>
+          </div>
+          <div class="table-wrap scroll-thin" id="top5-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Player</th>
+                  <th class="num">Total</th>
+                  <th class="num">Avg / Run</th>
+                  <th class="num">Best Hit</th>
+                </tr>
+              </thead>
+              <tbody id="top5-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header card-header--carry">
+            <div>
+              <h2>Carry Factor</h2>
+              <span class="card-note" id="carry-card-note">Share of total guild damage</span>
+            </div>
+            <div class="inline-controls">
+              <div class="stepper" role="group" aria-label="Top players count">
+                <button type="button" class="stepper-btn" id="carry-dec-btn" title="Fewer top players">−</button>
+                <span class="stepper-val" id="carry-top-val">Top 3</span>
+                <button type="button" class="stepper-btn" id="carry-inc-btn" title="More top players">+</button>
+              </div>
+              <input type="hidden" id="carry-top-n" value="3" />
+              <select id="carry-player-select" title="Highlight a single player">
+                <option value="">Select player...</option>
+              </select>
+              <select id="carry-compare-select" title="Compare with another player" disabled>
+                <option value="">Compare with...</option>
+              </select>
+              <button type="button" class="btn-ghost btn-sm" id="carry-reset-btn" title="Reset player selections" disabled>Reset</button>
+            </div>
+          </div>
+          <div class="chart-wrap"><canvas id="chart-carry"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Activity by Hour (Prime Time)</h2>
+              <span class="card-note">Hits per hour in <strong id="tz-badge">CET (UTC+1)</strong> · Days 1–5 (05:00 reset)</span>
+            </div>
+            <div class="inline-controls">
+              <div class="segmented-toggle" id="hourly-view-toggle" role="group" aria-label="Activity view">
+                <button type="button" class="btn-ghost btn-sm active" data-view="24h">24h Prime Time</button>
+                <button type="button" class="btn-ghost btn-sm" data-view="timeline">5-Day Timeline</button>
+              </div>
+              <select id="tz-select" title="Select timezone">
+                <option value="1" data-label="CET (UTC+1)" selected>CET (UTC+1)</option>
+                <option value="0" data-label="UTC / GMT">UTC (UTC+0)</option>
+                <option value="2" data-label="CEST / EET (UTC+2)">EET (UTC+2)</option>
+                <option value="-5" data-label="EST (UTC-5)">EST (UTC-5)</option>
+                <option value="-8" data-label="PST (UTC-8)">PST (UTC-8)</option>
+                <option value="9" data-label="JST (UTC+9)">JST (UTC+9)</option>
+              </select>
+              <button class="btn-ghost btn-sm" id="time-format-toggle" title="Switch 24h / 12h format">24h</button>
+            </div>
+          </div>
+          <div class="chart-wrap"><canvas id="chart-hourly"></canvas></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 id="round-chart-title">Hits Needed per Round</h2>
+            <span class="card-note" id="round-chart-note"></span>
+          </div>
+          <div class="inline-controls">
+            <div class="segmented-toggle" id="round-mode-toggle" role="group" aria-label="View mode">
+              <button type="button" class="btn-ghost btn-sm active" data-mode="own">Hits</button>
+              <button type="button" class="btn-ghost btn-sm" data-mode="damage">Damage</button>
+            </div>
+            <select id="round-player-select" title="Show a player's hits per round">
+              <option value="">All guild hits</option>
+            </select>
+          </div>
+        </div>
+        <div class="chart-wrap"><canvas id="chart-round-hits"></canvas></div>
+      </div>
+    </section>
+
+    <!-- BOSSES & STAGES -->
+    
+
+    <section id="tab-finder" class="tab-panel">
+      <div id="finder">
+      
+      
+      <div class="card">
+        <div class="card-header"><h2>Team Finder</h2><div class="inline-controls"><button type="button" class="btn-ghost btn-sm" id="finder-clear">Clear</button></div></div>
+        <div id="finder-bosses" class="finder-row"></div>
+        <div id="finder-boss-info" hidden><div id="finder-boss-body"></div><p class="card-note" id="hp-disclaimer"></p></div>
+        <div id="finder-slots" class="finder-row"></div>
+        <p class="card-note" id="finder-rush"></p>
+        <div id="finder-roles" class="finder-row"></div>
+        <div id="finder-chars" class="finder-row"></div>
+        <p class="card-note">Click or drag a character into a slot. Click a slot to empty it. Faded = no recorded team with your current picks.</p>
+        <div id="finder-next-wrap" hidden><p class="card-note">Goes well with your picks (best first):</p><div id="finder-next" class="finder-row"></div></div>
+      </div>
+      <div class="card">
+        <span class="card-note" id="finder-count"></span>
+        <p class="card-note">± = more or less damage than the same player usually deals. Grey = too little data to rely on.</p>
+        <div class="table-wrap"><table><thead><tr><th>Team</th><th>Rush</th><th class="num" data-sort="score">Damage ±</th><th class="num" data-sort="runs">Runs</th><th class="num">Kills</th></tr></thead><tbody id="finder-body"></tbody></table></div>
+      </div>
+    </div>
+    </section>
+
+    <section id="tab-characters" class="tab-panel">
+      <div class="card">
+        <input type="search" id="char-search" placeholder="Search character..." />
+        <div id="char-roles" class="finder-row"></div>
+        <div id="char-list" class="finder-row"></div>
+      </div>
+      <div class="card" id="char-sheet" hidden></div>
+    </section>
+
+    <!-- META -->
+    <section id="tab-meta" class="tab-panel" data-tab="meta">
+  <div class="meta-toolbar">
+    <div class="meta-filters">
+      <button id="meta-round-r10" class="btn btn-sm active" type="button">R10+ Scaled</button>
+      <button id="meta-round-all" class="btn btn-sm" type="button">All Rounds</button>
+      <select id="meta-boss-filter" class="select-sm" aria-label="Filter by boss">
+        <option value="all">All Bosses</option>
+      </select>
+      <select id="meta-min-runs" class="select-sm" aria-label="Minimum runs">
+        <option value="1">Min 1 run</option>
+        <option value="3">Min 3 runs</option>
+        <option value="5" selected>Min 5 runs</option>
+        <option value="10">Min 10 runs</option>
+      </select>
+      <input id="meta-search" class="input-sm" type="search" placeholder="Search character..." />
+    </div>
+    <div class="meta-toolbar-right">
+      <span id="meta-filter-summary" class="muted"></span>
+      <button id="meta-focus-reset" class="btn btn-ghost btn-sm" type="button" hidden>Reset focus</button>
+      <button id="meta-avatar-toggle" class="btn btn-ghost btn-sm is-active" type="button" aria-pressed="true">
+        Avatars: On
+      </button>
+    </div>
+  </div>
+
+  <div class="kpi-grid" id="meta-kpis"></div>
+
+  <section class="card meta-matrix-card">
+    <div class="card-head meta-matrix-head">
+      <div>
+        <h3>Meta Quadrant Matrix</h3>
+        <p id="meta-matrix-sub" class="muted"></p>
+      </div>
+      <div class="segmented" role="tablist" aria-label="Matrix mode">
+        <button id="meta-mode-chars" class="seg-btn active" data-matrix-mode="characters" type="button">Characters</button>
+        <button id="meta-mode-duos" class="seg-btn" data-matrix-mode="duos" type="button">Duos</button>
+      </div>
+    </div>
+    <div class="meta-matrix-layout">
+      <div class="meta-matrix-chart-wrap">
+        <canvas id="meta-matrix-canvas"></canvas>
+      </div>
+      <aside id="meta-quadrants" class="meta-quadrants"></aside>
+    </div>
+    <div class="meta-legend" id="meta-legend"></div>
+  </section>
+
+  <section class="card meta-roster-card">
+    <div class="card-head meta-roster-head">
+      <div>
+        <h3 id="meta-roster-title">Character Performance &amp; Tiers</h3>
+        <p id="meta-roster-sub" class="muted">Click column headers to sort · Click a character to focus in matrix.</p>
+      </div>
+      <div class="meta-roster-controls">
+        <div class="segmented" role="tablist" aria-label="Roster view">
+          <button class="seg-btn active" data-roster-view="characters" type="button">Characters</button>
+          <button class="seg-btn" data-roster-view="teams" type="button">Teams (5er)</button>
+          <button class="seg-btn" data-roster-view="duos" type="button">Duos</button>
+        </div>
+        <label class="chip-toggle">
+          <input id="meta-hide-low-sample" type="checkbox" />
+          <span>Hide low sample</span>
+        </label>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table" id="meta-roster-table">
+        <thead id="meta-roster-thead"></thead>
+        <tbody id="meta-roster-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+</section>
+
+    <!-- LEADERBOARD -->
+    <section id="tab-players" class="tab-panel">
+      <div class="filter-bar">
+        <input type="text" id="player-search" placeholder="Search player..." />
+        <select id="lb-boss-filter"><option value="all">All Bosses</option></select>
+        <select id="lb-day-filter"><option value="all">All Days</option></select>
+        <select id="lb-kill-filter"><option value="all">All Runs</option><option value="1">Kills only</option><option value="0">Non-kills only</option></select>
+        <button class="btn-ghost" id="lb-reset">Reset</button>
+      </div>
+      <div class="card">
+        <div class="table-wrap scroll-thin">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Player</th>
+                <th class="num">Runs</th>
+                <th class="num">Total DMG</th>
+                <th class="num">Avg / Run</th>
+                <th class="num">Best Hit</th>
+                <th class="num">Kills</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- RUN LOG -->
+    <section id="tab-runs" class="tab-panel">
+      <div class="filter-bar">
+        <select id="run-boss-filter"><option value="all">All Bosses</option></select>
+        <select id="run-day-filter"><option value="all">All Days</option></select>
+        <select id="run-kill-filter">
+          <option value="all">All Runs</option>
+          <option value="1">Kills only</option>
+          <option value="0">Non-kills only</option>
+        </select>
+        <input type="text" id="run-search" placeholder="Filter player or character..." />
+        <button class="btn-ghost" id="run-reset">Reset</button>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <h2>Run Log</h2>
+          <span class="card-note" id="run-count-note"></span>
+        </div>
+        <div class="table-wrap scroll-thin">
+          <table>
+            <thead>
+              <tr>
+                <th>Day</th>
+                <th>Round</th>
+                <th>Boss</th>
+                <th>Player</th>
+                <th class="num">Damage</th>
+                <th>Result</th>
+                <th>Lineup</th>
+              </tr>
+            </thead>
+            <tbody id="runs-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span id="reset-note"></span>
+      <span>Blazing Onslaught 4 · Guild Event Archive</span>
+    </footer>
+  </main>
+
+  <div class="stage-modal" id="stage-modal" aria-hidden="true">
+    <div class="stage-modal-backdrop" id="stage-modal-backdrop"></div>
+    <div class="stage-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="stage-modal-title">
+      <button type="button" class="stage-modal-close" id="stage-modal-close" aria-label="Close">×</button>
+      <button type="button" class="stage-modal-nav stage-modal-prev" id="stage-modal-prev" aria-label="Previous boss">‹</button>
+      <button type="button" class="stage-modal-nav stage-modal-next" id="stage-modal-next" aria-label="Next boss">›</button>
+      <img id="stage-modal-img" src="" alt="" />
+      <div class="stage-modal-body">
+        <div class="stage-modal-head">
+          <h3 id="stage-modal-title"></h3>
+          <div id="stage-modal-badges" class="stage-badges"></div>
+        </div>
+        <div id="stage-modal-stats" class="stage-modal-stats"></div>
+        <p id="stage-modal-effect" class="stage-effect"></p>
+        <p id="stage-modal-weather-effect" class="card-note"></p>
+        <details class="boss-kit-details" id="stage-modal-kit-wrap">
+          <summary>Boss Kit (condensed)</summary>
+          <div id="stage-modal-kit" class="boss-kit-list"></div>
+          <p id="stage-modal-kit-note" class="card-note boss-kit-note"></p>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js?v=14"></script>
+</body>
+</html>
