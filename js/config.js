@@ -179,14 +179,197 @@ export function getRawCharacterFallbackPath(name) {
 export function getCharacterAvatarPath(name) {
   // Wenn du eigene gecroppte PNGs in assets/avatars/ hast, nutze diesen Pfad;
   // sonst direkt auf assets/raw/ zeigen, damit kein doppelter 404 entsteht.
-  return resolveRawFile(name);
+  return `assets/faces/${name.toLowerCase().replace(/[^a-z0-9]/g, "")}.jpg`;
 }
 
 export const ROLES = {
-  Assault: ['Prosciutto', 'Jotaro Kujo', 'Chaka', 'Lisa Lisa', 'Secco', 'Sportsmaxx', 'Tarukus', 'Vivano Westwood', 'Blueford', 'Leaky Eye Luca'],
+  Assault: ['Vanilla Ice', 'Prosciutto', 'Jotaro Kujo', 'Chaka', 'Lisa Lisa', 'Secco', 'Sportsmaxx', 'Tarukus', 'Vivano Westwood', 'Blueford', 'Leaky Eye Luca'],
   Defense: ['Iggy', 'Ermes', 'Ghiacco', 'Leona Abbachio', 'Stroheim', 'Santviento', 'Rubber Soul'],
   Agility: ['Bruno Bucciarati', 'Diavolo', 'Akira', 'Formaggio', 'Mario Zucchero', 'Melone', 'Ndoul', 'Gwess', 'Squalo', 'Straizo'],
   Ranged: ['Kakyoin Noriaki', 'Caesar Zeppeli', 'F.F.', 'Mista', 'Hol Horse', 'Johngalli A.', 'Keicho', 'Sale'],
-  Special: ['Cioccolata', 'Koichi', 'Avdol', 'Captain Dragon', 'Narancia', 'Pet Shop', 'Anjuro', 'Shigechiyo', 'Young Joseph'],
+  Special: ['Dio', 'Cioccolata', 'Koichi', 'Avdol', 'Captain Dragon', 'Narancia', 'Pet Shop', 'Anjuro', 'Shigechiyo', 'Young Joseph'],
   Support: ['Giorno Giovanna', 'Old Joseph', 'Kenzou', 'Lang Rangler', 'Speedwagon', 'Tonio Trendy', 'Will. A. Zeppeli', 'Maria', 'Pesci'],
 };
+
+// team bonuses; id = icon in assets/groups
+export const TEAMS = [
+ {
+  "id": 4,
+  "name": "JOJO",
+  "min": 2,
+  "effect": "Deals 2% more damage.",
+  "members": [
+   "Young Joseph",
+   "Jotaro Kujo",
+   "Old Joseph",
+   "Giorno Giovanna"
+  ]
+ },
+ {
+  "id": 12,
+  "name": "Hamon Warrior",
+  "min": 3,
+  "effect": "Attacks ignore 2% of the target's Defense.",
+  "members": [
+   "Will. A. Zeppeli",
+   "Young Joseph",
+   "Caesar Zeppeli",
+   "Lisa Lisa",
+   "Straizo"
+  ]
+ },
+ {
+  "id": 5,
+  "name": "The Fate",
+  "min": 3,
+  "effect": "Damage bonus and damage reduction +2%.",
+  "members": [
+   "Young Joseph",
+   "Jotaro Kujo",
+   "Giorno Giovanna",
+   "Dio"
+  ]
+ },
+ {
+  "id": 2,
+  "name": "Tarot Cards",
+  "min": 2,
+  "effect": "Initial Energy +30.",
+  "members": [
+   "Jotaro Kujo",
+   "Old Joseph",
+   "Kakyoin Noriaki",
+   "Iggy",
+   "Maria",
+   "Avdol",
+   "Captain Dragon",
+   "Hol Horse",
+   "Rubber Soul",
+   "Dio"
+  ]
+ },
+ {
+  "id": 13,
+  "name": "Budogaoka High School",
+  "min": 2,
+  "effect": "Restores 2 more Energy per second.",
+  "members": [
+   "Koichi",
+   "Shigechiyo",
+   "Keicho"
+  ]
+ },
+ {
+  "id": 9,
+  "name": "Bucciarati's Squad",
+  "min": 3,
+  "effect": "Attack +3%.",
+  "members": [
+   "Giorno Giovanna",
+   "Bruno Bucciarati",
+   "Leona Abbachio",
+   "Mista",
+   "Narancia"
+  ]
+ },
+ {
+  "id": 1,
+  "name": "The Undead",
+  "min": 3,
+  "effect": "2% damage reduction when HP is below 50%.",
+  "members": [
+   "Tarukus",
+   "Blueford",
+   "Santviento",
+   "Straizo",
+   "Dio",
+   "Vanilla Ice"
+  ]
+ },
+ {
+  "id": 3,
+  "name": "Stardust Crusaders",
+  "min": 3,
+  "effect": "Attack +3%.",
+  "members": [
+   "Jotaro Kujo",
+   "Old Joseph",
+   "Kakyoin Noriaki",
+   "Iggy",
+   "Avdol"
+  ]
+ },
+ {
+  "id": 8,
+  "name": "Hitman Team",
+  "min": 3,
+  "effect": "Crit Rate +2%.",
+  "members": [
+   "Prosciutto",
+   "Pesci",
+   "Ghiacco",
+   "Melone",
+   "Formaggio",
+   "Mario Zucchero",
+   "Sale"
+  ]
+ },
+ {
+  "id": 10,
+  "name": "Bodyguards",
+  "min": 3,
+  "effect": "Crit Rate +2%.",
+  "members": [
+   "Diavolo",
+   "Squalo",
+   "Cioccolata",
+   "Secco"
+  ]
+ },
+ {
+  "id": 11,
+  "name": "The Nine Great Gods",
+  "min": 2,
+  "effect": "Crit Rate +2%.",
+  "members": [
+   "Maria",
+   "Pet Shop",
+   "Ndoul",
+   "Chaka"
+  ]
+ },
+ {
+  "id": 6,
+  "name": "Prisoners",
+  "min": 3,
+  "effect": "Attack +3%.",
+  "members": [
+   "Gwess",
+   "F.F.",
+   "Johngalli A.",
+   "Ermes",
+   "Kenzou",
+   "Lang Rangler",
+   "Sportsmaxx"
+  ]
+ },
+ {
+  "id": 7,
+  "name": "Prison Staff",
+  "min": 1,
+  "effect": "Defense +3%.",
+  "members": [
+   "Johngalli A.",
+   "Vivano Westwood"
+  ]
+ },
+ {
+  "id": 14,
+  "name": "Pillar Man",
+  "min": 1,
+  "effect": "Damage reduction +2%.",
+  "members": [
+   "Santviento"
+  ]
+ }
+];

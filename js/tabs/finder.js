@@ -1,10 +1,14 @@
-import { EVENT_DATA } from "../data.js?v=14";
-import { STAGE_CONFIG, ROLES } from "../config.js?v=14";
-import { showBossInfo } from "./stages.js?v=14";
-import { adjustedScore, fmtPct } from "../core/score.js?v=14";
+import { EVENT_DATA } from "../data.js?v=25";
+import { STAGE_CONFIG, ROLES, TEAMS } from "../config.js?v=25";
+import { showBossInfo } from "./stages.js?v=25";
+import { showCharacter } from "./characters.js?v=25";
+import { CHARACTERS } from "../characters.js?v=25";
+import { adjustedScore, fmtPct } from "../core/score.js?v=25";
 
 const slots = Array(5).fill(null);
 let sort = "score";
+const slug = (n) => n.toLowerCase().replace(/[^a-z0-9]/g, "");
+const face = (c) => `<img class="face" src="assets/faces/${slug(c)}.jpg" alt="" loading="lazy">`;
 let allNext = false;
 let boss = "all";
 const SHORT = { "Giorno Giovanna": "Giorno", "Jotaro Kujo": "Jotaro", "Caesar Zeppeli": "Caesar", "Will. A. Zeppeli": "Zeppeli", "Bruno Bucciarati": "Bruno", "Kakyoin Noriaki": "Kakyoin", "Leona Abbachio": "Abbacchio", "Mario Zucchero": "Zucchero" };
@@ -56,20 +60,29 @@ function render() {
     th.textContent = (th.dataset.sort === "runs" ? "Runs" : "Damage ±") + (th.dataset.sort === sort ? " ↓" : " ↕");
   });
 
-  $("finder-slots").innerHTML = slots.map((c, i) =>
-    `<button type="button" class="finder-slot${c ? " filled" : ""}" data-slot="${i}">${c ? `<span class="finder-pick">${icon(roleOf(c))}${c}</span>` : `Slot ${i + 1}`}</button>`).join("");
+  $("finder-slots").innerHTML = slots.map((c, i) => c
+    ? `<div class="finder-slot filled" data-slot="${i}" title="Click to remove">${face(c)}<b>${short(c)}</b><span>${icon(roleOf(c))}${roleOf(c)}</span><button type="button" class="finder-info" data-info="${c}" title="Open character sheet">i</button></div>`
+    : `<div class="finder-slot" data-slot="${i}">Slot ${i + 1}</div>`).join("");
+  $("finder-bonus").innerHTML = TEAMS.map((t) => ({ ...t, have: picked.filter((c) => t.members.includes(c)).length }))
+    .filter((t) => t.have)
+    .sort((a, b) => (b.have >= b.min) - (a.have >= a.min))
+    .map((t) => `<div class="bonus${t.have >= t.min ? " on" : ""}" title="${t.members.join(", ")}"><img src="assets/groups/${t.id}.png" alt=""><span><b>${t.name}</b> ${t.have}/${t.min}<br>${t.effect}</span></div>`).join("");
+  const traits = {};
+  picked.flatMap((c) => CHARACTERS[c]?.keywords || []).forEach((t) => (traits[t] = (traits[t] || 0) + 1));
+  $("finder-traits").innerHTML = Object.entries(traits).sort((a, b) => b[1] - a[1])
+    .map(([t, x]) => `<span class="pill">${t}${x > 1 ? ` ×${x}` : ""}</span>`).join("");
   const n = new Set(picked.map(roleOf)).size;
   $("finder-rush").textContent = `${picked.length}/5 picked · ${n}/3 roles for Rush ${n >= 3 ? "✓" : ""}`;
   $("finder-roles").innerHTML = Object.keys(ROLES).map((r) =>
     `<button type="button" class="finder-pick${r === role ? " active" : ""}" data-role="${r}">${icon(r)}${r}</button>`).join("");
-  $("finder-chars").innerHTML = ROLES[role].filter((c) => !picked.includes(c)).map((c) =>
-    `<button type="button" draggable="true" class="finder-pick${possible.has(c) ? "" : " faded"}" data-char="${c}">${c}</button>`).join("");
+  $("finder-chars").innerHTML = ROLES[role].map((c) =>
+    `<button type="button" draggable="true" class="finder-tile${possible.has(c) ? "" : " faded"}${picked.includes(c) ? " picked" : ""}" data-toggle="${c}">${face(c)}<span>${short(c)}</span></button>`).join("");
 
   $("finder-count").textContent = `${rows.length} recorded R10+ teams match${rows.length > 15 ? " (top 15 shown)" : ""}.`;
   $("finder-body").innerHTML = rows.slice(0, 15).map((t) => `
-    <tr><td><div class="finder-team">${[...t.runs[0].c].sort((a, b) => Object.keys(ROLES).indexOf(roleOf(a)) - Object.keys(ROLES).indexOf(roleOf(b))).map((c) => `<span class="${picked.includes(c) ? "picked" : ""}" title="${c}">${icon(roleOf(c))}${short(c)}</span>`).join("")}</div></td><td>${hasRush(t.runs[0].c) ? "✓" : "✗"}</td><td class="num">${t.score ? `<span class="${t.score.n < 3 ? "finder-thin" : ""}" title="Based on ${t.score.n} comparable run(s)">${fmtPct(t.score.value)}</span>` : "–"}</td>
+    <tr><td><div class="finder-team">${[...t.runs[0].c].sort((a, b) => Object.keys(ROLES).indexOf(roleOf(a)) - Object.keys(ROLES).indexOf(roleOf(b))).map((c) => `<span class="${picked.includes(c) ? "picked" : ""}" title="Add or remove ${c}" data-toggle="${c}">${icon(roleOf(c))}${short(c)}</span>`).join("")}</div></td><td><button type="button" class="finder-pick" data-team="${t.runs[0].c.join("|")}">Use</button></td><td>${hasRush(t.runs[0].c) ? "✓" : "✗"}</td><td class="num">${t.score ? `<span class="${t.score.n < 3 ? "finder-thin" : ""}" title="Based on ${t.score.n} comparable run(s)">${fmtPct(t.score.value)}</span>` : "–"}</td>
     <td class="num">${t.runs.length}</td><td class="num">${t.runs.filter((r) => r.k).length}</td></tr>`).join("")
-    || `<tr><td colspan="5">Nobody has played this combination yet. Remove a pick to see alternatives.</td></tr>`;
+    || `<tr><td colspan="6">Nobody has played this combination yet. Remove a pick to see alternatives.</td></tr>`;
 }
 
 export function renderFinder() {
@@ -82,15 +95,22 @@ export function renderFinder() {
   });
   $("finder-clear").addEventListener("click", () => { slots.fill(null); render(); });
   $("finder").addEventListener("click", (e) => {
-    const el = e.target.closest("[data-char], [data-role], [data-slot], [data-boss]");
+    const el = e.target.closest("[data-info], [data-team], [data-toggle], [data-char], [data-role], [data-slot], [data-boss]");
     if (!el) return;
-    if (el.dataset.char) return place(el.dataset.char);
-    if (el.dataset.boss) boss = el.dataset.boss;
-    else if (el.dataset.role) role = el.dataset.role;
-    else slots[el.dataset.slot] = null;
+    const d = el.dataset;
+    if (d.info) return showCharacter(d.info);
+    if (d.char) return place(d.char);
+    if (d.team) slots.splice(0, 5, ...d.team.split("|"));
+    else if (d.toggle) {
+      const i = slots.indexOf(d.toggle);
+      if (i < 0) return place(d.toggle);
+      slots[i] = null;
+    } else if (d.boss) boss = d.boss;
+    else if (d.role) role = d.role;
+    else slots[d.slot] = null;
     render();
   });
-  $("finder").addEventListener("dragstart", (e) => e.dataTransfer.setData("text/plain", e.target.dataset?.char || ""));
+  $("finder").addEventListener("dragstart", (e) => e.dataTransfer.setData("text/plain", e.target.dataset?.char || e.target.dataset?.toggle || ""));
   $("finder-slots").addEventListener("dragover", (e) => e.preventDefault());
   $("finder-slots").addEventListener("drop", (e) => {
     e.preventDefault();

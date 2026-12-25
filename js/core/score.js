@@ -1,6 +1,6 @@
 // Player-adjusted performance. Only R10+ non-kill runs with a full lineup:
 // kill runs end at the boss's remaining HP, so their damage is cut off.
-import { EVENT_DATA } from "../data.js?v=14";
+import { EVENT_DATA } from "../data.js?v=25";
 
 const K = 5; // shrinkage: pulls small samples towards 0
 const median = (a) => {

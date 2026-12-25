@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
   <title>Blazing Onslaught 4 · Guild Event Archive</title>
-  <link rel="stylesheet" href="css/styles.css?v=14" />
+  <link rel="stylesheet" href="css/styles.css?v=25" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand"><span class="brand-dot"></span> Guild Event Archive</div>
+      <div class="brand"><span class="brand-dot"></span> Guild Event Archive <span class="event-chip" id="page-title"></span></div>
       <nav class="nav-tabs">
         <button class="tab-btn active" data-tab="overview">Overview</button>
         <button class="tab-btn" data-tab="finder">Teams &amp; Bosses</button>
@@ -24,15 +24,10 @@
   </header>
 
   <main class="container">
-    <section class="hero">
-      <div>
-        <h1 id="page-title">Blazing Onslaught 4</h1>
-        <p class="hero-sub" id="page-subtitle"></p>
-      </div>
-    </section>
 
     <!-- OVERVIEW -->
     <section id="tab-overview" class="tab-panel active">
+      <p class="hero-sub" id="page-subtitle"></p>
       <div class="insights-grid" id="insights-container"></div>
 
       <div class="grid-2 align-start">
@@ -152,26 +147,30 @@
         <div id="finder-boss-info" hidden><div id="finder-boss-body"></div><p class="card-note" id="hp-disclaimer"></p></div>
         <div id="finder-slots" class="finder-row"></div>
         <p class="card-note" id="finder-rush"></p>
+        <div id="finder-bonus" class="finder-row"></div>
+        <div id="finder-traits" class="stage-badges"></div>
         <div id="finder-roles" class="finder-row"></div>
         <div id="finder-chars" class="finder-row"></div>
-        <p class="card-note">Click or drag a character into a slot. Click a slot to empty it. Faded = no recorded team with your current picks.</p>
+        <p class="card-note">Click a portrait to add or remove it, or drag it onto a slot. Names in the team list are clickable too. Faded = no recorded team with your current picks.</p>
         <div id="finder-next-wrap" hidden><p class="card-note">Goes well with your picks (best first):</p><div id="finder-next" class="finder-row"></div></div>
       </div>
       <div class="card">
         <span class="card-note" id="finder-count"></span>
         <p class="card-note">± = more or less damage than the same player usually deals. Grey = too little data to rely on.</p>
-        <div class="table-wrap"><table><thead><tr><th>Team</th><th>Rush</th><th class="num" data-sort="score">Damage ±</th><th class="num" data-sort="runs">Runs</th><th class="num">Kills</th></tr></thead><tbody id="finder-body"></tbody></table></div>
+        <div class="table-wrap"><table><thead><tr><th>Team</th><th></th><th>Rush</th><th class="num" data-sort="score">Damage ±</th><th class="num" data-sort="runs">Runs</th><th class="num">Kills</th></tr></thead><tbody id="finder-body"></tbody></table></div>
       </div>
     </div>
     </section>
 
     <section id="tab-characters" class="tab-panel">
-      <div class="card">
-        <input type="search" id="char-search" placeholder="Search character..." />
+      <div class="char-layout">
+      <div class="card char-side">
+        <div class="char-searchbar"><input type="search" id="char-search" placeholder="Name or effect..." /><button type="button" class="finder-pick" id="char-reset" title="Clear search">✕ Reset</button></div>
         <div id="char-roles" class="finder-row"></div>
         <div id="char-list" class="finder-row"></div>
       </div>
       <div class="card" id="char-sheet" hidden></div>
+    </div>
     </section>
 
     <!-- META -->
@@ -345,6 +344,6 @@
     </div>
   </div>
 
-  <script type="module" src="js/app.js?v=14"></script>
+  <script type="module" src="js/app.js?v=25"></script>
 </body>
 </html>

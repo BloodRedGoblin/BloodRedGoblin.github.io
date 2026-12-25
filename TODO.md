@@ -8,3 +8,5 @@
 - [ ] "Meine Charaktere"-Filter im Team Finder
 - [ ] Boss-Tipps in der Gilde sammeln
 - [ ] Handy-Ansicht
+- [ ] Glossar für Statuswerte und Debuffs (z. B. Electricity) als Tooltips: Einträge in `KEYWORDS` in `js/characters.js`
+- [ ] Eigene Charakter-Keywords (andere Farbe) mit Umschalter In-Game / Gilde

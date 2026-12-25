@@ -1,13 +1,13 @@
-import { EVENT_DATA } from "./data.js?v=14";
-import { EVENT_META, STAGE_CONFIG } from "./config.js?v=14";
-import { renderOverview } from "./tabs/overview.js?v=14";
-import { renderStages } from "./tabs/stages.js?v=14";
-import { renderMeta } from "./tabs/meta.js?v=14";
-import { renderLeaderboard, renderRuns } from "./tabs/tables.js?v=14";
+import { EVENT_DATA } from "./data.js?v=25";
+import { EVENT_META, STAGE_CONFIG } from "./config.js?v=25";
+import { renderOverview } from "./tabs/overview.js?v=25";
+import { renderStages } from "./tabs/stages.js?v=25";
+import { renderMeta } from "./tabs/meta.js?v=25";
+import { renderLeaderboard, renderRuns } from "./tabs/tables.js?v=25";
 
-import { renderFinder } from "./tabs/finder.js?v=14";
+import { renderFinder } from "./tabs/finder.js?v=25";
 
-import { renderCharacters } from "./tabs/characters.js?v=14";
+import { renderCharacters } from "./tabs/characters.js?v=25";
 
 // Init static metadata
 document.getElementById("page-title").textContent = EVENT_META.title;
@@ -36,13 +36,21 @@ const bosses = [...new Set(EVENT_DATA.map((d) => d.b))].sort();
   days.forEach((d) => el.add(new Option(`Day ${d}`, d)));
 });
 
-// Navigation
-document.querySelectorAll(".tab-btn").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
-    document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === `tab-${btn.dataset.tab}`));
-  });
-});
+// Navigation: every tab change is a history entry, so Back returns to the previous tab
+const tabs = [...document.querySelectorAll(".tab-btn[data-tab]")];
+const showTab = (name) => {
+  tabs.forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
+  document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === `tab-${name}`));
+};
+const activeTab = () => tabs.find((b) => b.classList.contains("active"))?.dataset.tab;
+tabs.forEach((btn) => btn.addEventListener("click", () => {
+  if (btn.dataset.tab === activeTab()) return;
+  showTab(btn.dataset.tab);
+  history.pushState(null, "", `#${btn.dataset.tab}`);
+}));
+const fromHash = () => (tabs.some((b) => `#${b.dataset.tab}` === location.hash) ? location.hash.slice(1) : "overview");
+window.addEventListener("popstate", () => showTab(fromHash()));
+if (location.hash) showTab(fromHash()); // reload keeps the tab
 
 // Table filters
 ["player-search", "lb-boss-filter", "lb-day-filter", "lb-kill-filter"].forEach((id) =>

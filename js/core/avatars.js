@@ -1,4 +1,4 @@
-import { getCharacterAvatarPath, getRawCharacterFallbackPath } from "../config.js?v=14";
+import { getCharacterAvatarPath, getRawCharacterFallbackPath } from "../config.js?v=25";
 
 const avatarCache = new Map();
 
@@ -46,13 +46,7 @@ export function drawAvatarOnCanvas(ctx, name, cx, cy, radius, onLoad) {
     const sy = img.naturalHeight * DEFAULT_CROP.y;
     ctx.drawImage(img, sx, sy, sw, sh, cx - radius, cy - radius, radius * 2, radius * 2);
   } else {
-    // Tighter zoom into the portrait/head region even if pre-cropped assets still include borders
-    const zoom = 0.68;
-    const sw = img.naturalWidth * zoom;
-    const sh = img.naturalHeight * zoom;
-    const sx = (img.naturalWidth - sw) * 0.5;
-    const sy = (img.naturalHeight - sh) * 0.28;
-    ctx.drawImage(img, sx, sy, sw, sh, cx - radius, cy - radius, radius * 2, radius * 2);
+    ctx.drawImage(img, cx - radius, cy - radius, radius * 2, radius * 2);
   }
 
   ctx.restore();
