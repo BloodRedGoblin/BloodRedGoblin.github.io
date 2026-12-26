@@ -1,3 +1,4 @@
+import { provide, sendBar } from "../core/team.js?v=39";
 const $ = (id) => document.getElementById(id);
 const SETS = ["I Cast Aside My Humanness", "The Greatest High Known to Man!", "Stone Ocean", "Do Something", "The Final Hamon", "I Decline", "The Hymn of Bravery", "The Taste of a Lie", "Gang-Star"];
 const slug = (n) => n.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -23,6 +24,7 @@ const DATA = {
 const BASE = { Attack: 2682, HP: 40230, Defense: 1341 }; // Lv. 0
 
 // seq[i] = attribute (0-3) that got the i-th upgrade, so dragging the level replays the progression
+let filter = null; // stat of the 2-piece bonus
 const st = { set: null, slot: 0, level: 0, second: "HP", extra: null, seq: [null, null, null, null, null] };
 const fmt = (stat, v) => (stat === "HP" ? `${(v / 1000).toFixed(1)}k` : Math.round(v).toLocaleString("en-US"));
 const pill = (key, value, sel) => `<button type="button" class="finder-pick${value === sel ? " active" : ""}" data-${key}="${value}">${value}</button>`;
@@ -42,6 +44,9 @@ function stats(p) {
   return [base(main, 0), base(p.second, 1), [fixed, 5 + ups(2), false], [p.extra, 5 + ups(3), false]];
 }
 
+let snapshot = null;
+provide("scenes", () => snapshot);
+
 function renderBuild() {
   const pieces = build.filter((p) => p && DATA[p.set]);
   const sum = new Map();
@@ -52,7 +57,11 @@ function renderBuild() {
   pieces.forEach((p) => (count[p.set] = (count[p.set] || 0) + 1));
   const bonus = Object.entries(count).filter(([, c]) => c >= 2).map(([n, c]) =>
     `<p><span class="pill">${n} · 2</span> ${DATA[n].two}</p>${c === 4 ? `<p><span class="pill">${n} · 4</span> ${DATA[n].four}</p>` : ""}`).join("");
-  $("scene-build").innerHTML = `<h2>Your build (${pieces.length}/4)</h2>
+  const flat = ["Attack", "Defense", "HP"].map((n) => sum.get(n)?.[0] || 0);
+  const lines = [...Object.entries(count).filter(([, c]) => c >= 2).flatMap(([n, c]) => [`<b>${n} (2):</b> ${DATA[n].two}`, ...(c === 4 ? [`<b>(4):</b> ${DATA[n].four}`] : [])]),
+    ...[...sum].filter(([, [, isBase]]) => !isBase).map(([n, [v]]) => `${n} +${v}%`)];
+  snapshot = pieces.length ? { flat, icons: pieces.map((p) => `assets/scenes/${slug(p.set)}.jpg`), bonuses: lines } : null;
+  $("scene-build").innerHTML = `${pieces.length ? sendBar("scenes", "scenes") : ""}<h2>Your build (${pieces.length}/4)</h2>
     <div class="scene-choice">${build.map((p, i) => p && DATA[p.set]
       ? `<button type="button" class="scene-tile" data-load="${i}" title="Slot ${i + 1}: ${p.set}, Lv. ${p.level} (click to edit)"><img src="assets/scenes/${slug(p.set)}.jpg" alt=""><b>${["I", "II", "III", "IV"][i]} · Lv. ${p.level}</b></button>`
       : `<span class="scene-empty">${["I", "II", "III", "IV"][i]}</span>`).join("")}
@@ -82,7 +91,10 @@ function render() {
   $("scene-sets").className = set ? "compact" : "";
   $("scene-sets").innerHTML = SETS.map((n) => `<button type="button" class="scene-tile${n === st.set ? " active" : ""}" data-set="${n}" title="${n}${DATA[n] ? "" : " (coming soon)"}" ${DATA[n] ? "" : "disabled"}>
     <img src="assets/scenes/${slug(n)}.jpg" alt="${n}"><span>${n}</span></button>`).join("");
-  if (!set) return ($("scene-detail").innerHTML = `<p class="card-note">Pick a set. Faded sets are coming soon.</p>`);
+  $("scene-sets").hidden = !set;
+  if (!set) return ($("scene-detail").innerHTML = `<div class="scene-choice"><small>2-piece bonus</small>${["Attack", "HP", "Defense"].map((k) => `<button type="button" class="finder-pick${filter === k ? " active" : ""}" data-filter="${k}">${k}</button>`).join("")}</div>
+    <div class="set-list">${SETS.filter((n) => !filter || DATA[n].two.startsWith(filter)).map((n) => `<button type="button" class="set-row" data-set="${n}">
+      <img src="assets/scenes/${slug(n)}.jpg" alt=""><span><b>${n}</b><span><i class="pill">2</i> ${DATA[n].two}</span><span><i class="pill">4</i> ${DATA[n].four}</span></span></button>`).join("")}</div>`);
   const [, , random] = set.slots[st.slot];
   if (!random.includes(st.extra)) st.extra = random[0];
   $("scene-detail").innerHTML = `<div class="scene-cols">
@@ -109,8 +121,14 @@ function render() {
 
 export function renderScenes() {
   const root = $("tab-scenes");
+  history.replaceState({ set: st.set }, "");
+  window.addEventListener("popstate", (e) => {
+    if (location.hash !== "#scenes") return;
+    st.set = e.state?.set || null;
+    render();
+  });
   root.addEventListener("click", (e) => {
-    const el = e.target.closest("[data-set], [data-slot], [data-up], [data-second], [data-extra], [data-roll], [data-equip], [data-load], [data-clear]");
+    const el = e.target.closest("[data-set], [data-slot], [data-up], [data-second], [data-extra], [data-filter], [data-roll], [data-equip], [data-load], [data-clear]");
     if (!el) return;
     const d = el.dataset;
     if (d.up !== undefined) {
@@ -129,11 +147,15 @@ export function renderScenes() {
       return renderBuild();
     }
     if (d.clear) { build = [null, null, null, null]; save(); return renderBuild(); }
-    if (d.load !== undefined) Object.assign(st, structuredClone(build[d.load]));
-    else if (d.set) st.set = d.set;
+    if (d.filter) filter = filter === d.filter ? null : d.filter;
+    else if (d.load !== undefined) Object.assign(st, structuredClone(build[d.load]));
+    else if (d.set) {
+      st.set = d.set === st.set ? null : d.set;
+      history.pushState({ set: st.set }, "", "#scenes");
+    } 
     else if (d.slot) { st.slot = Number(d.slot); st.seq = st.seq.map(() => null); }
     else if (d.second) st.second = d.second;
-    else st.extra = d.extra;
+    else if (d.extra) st.extra = d.extra;
     render();
   });
   root.addEventListener("input", (e) => {

@@ -1,7 +1,8 @@
-import { guildTags, scopeOf } from "../core/tags.js?v=35";
-import { EDITS, UPGRADES } from "../upgrades.js?v=35";
-import { ROLES, TEAMS } from "../config.js?v=35";
-import { CHARACTERS, KEYWORDS } from "../characters.js?v=35";
+import { provide, sendBar } from "../core/team.js?v=39";
+import { guildTags, scopeOf } from "../core/tags.js?v=39";
+import { EDITS, UPGRADES } from "../upgrades.js?v=39";
+import { ROLES, TEAMS } from "../config.js?v=39";
+import { CHARACTERS, KEYWORDS } from "../characters.js?v=39";
 
 let role = "All";
 let guild = false;
@@ -135,6 +136,7 @@ function sheet(name) {
     ${c.oldStats ? `<p class="char-warn">⚠ Base stats are the old values from before the SSR upgrade.</p>` : ""}
     <div class="char-stats">${Object.entries(c.stats).map(([k, v]) => `<div><span class="card-note">${k}</span><strong>${v}</strong></div>`).join("")}</div>
     <p class="card-note">${c.statsNote || ""}</p>
+    ${sendBar("char", "character")}
     <div class="kit-bar"><h3>Abilities</h3>
       ${hasUpgrade(name, c) ? `<div class="segmented">${[["new", "SSR kit"], ["old", "Before upgrade"], ["compare", "Compare"]].map(([k, l]) => `<button type="button" class="${kitMode === k ? "active" : ""}" data-kit="${k}">${l}</button>`).join("")}</div>` : ""}
       <label class="switch"><input type="checkbox" id="char-unsure" ${showUnsure ? "checked" : ""}><i></i>Show unconfirmed targets</label></div>
@@ -182,6 +184,8 @@ function bindTooltip() {
   });
 }
 
+provide("char", () => selected);
+
 export function renderCharacters() {
   bindTooltip();
   $("char-search").addEventListener("input", render);
@@ -199,7 +203,10 @@ export function renderCharacters() {
     if (el.dataset.r) role = el.dataset.r;
     else { selected = el.dataset.c; ultIndex = 0; }
     render();
-    if (el.dataset.c) $("char-sheet").scrollTop = 0;
+    if (el.dataset.c) {
+      $("char-sheet").scrollTop = 0;
+      if (window.matchMedia("(max-width: 800px)").matches) $("char-sheet").scrollIntoView({ behavior: "smooth" });
+    }
   });
   render();
 }

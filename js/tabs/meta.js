@@ -1,9 +1,9 @@
-import { EVENT_DATA } from "../data.js?v=35";
-import { STAGE_CONFIG, CHARACTER_CONFIG } from "../config.js?v=35";
-import { fmtShort, mountChart, getChart, baseScales } from "../core/format.js?v=35";
-import { getAvatar, drawAvatarOnCanvas, buildAvatarImgHtml, attachAvatarFallbacks } from "../core/avatars.js?v=35";
+import { EVENT_DATA } from "../data.js?v=39";
+import { STAGE_CONFIG, CHARACTER_CONFIG } from "../config.js?v=39";
+import { fmtShort, mountChart, getChart, baseScales } from "../core/format.js?v=39";
+import { getAvatar, drawAvatarOnCanvas, buildAvatarImgHtml, attachAvatarFallbacks } from "../core/avatars.js?v=39";
 
-import { adjustedScore, fmtPct } from "../core/score.js?v=35";
+import { adjustedScore, fmtPct } from "../core/score.js?v=39";
 
 const AVATAR_PREF_KEY = "jojo_meta_show_avatars";
 

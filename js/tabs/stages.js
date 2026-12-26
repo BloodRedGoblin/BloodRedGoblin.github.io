@@ -1,6 +1,6 @@
-import { EVENT_DATA } from "../data.js?v=35";
-import { STAGE_CONFIG } from "../config.js?v=35";
-import { fmtShort } from "../core/format.js?v=35";
+import { EVENT_DATA } from "../data.js?v=39";
+import { STAGE_CONFIG } from "../config.js?v=39";
+import { fmtShort } from "../core/format.js?v=39";
 
 let currentStageIdx = 0;
 let stageEntries = [];

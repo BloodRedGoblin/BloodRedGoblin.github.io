@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
   <title>Blazing Onslaught 4 · Guild Event Archive</title>
-  <link rel="stylesheet" href="css/styles.css?v=35" />
+  <link rel="stylesheet" href="css/styles.css?v=39" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 </head>
 <body>
@@ -18,6 +18,7 @@
         <a class="tab-btn" href="#characters" data-tab="characters">Characters</a>
         <a class="tab-btn" href="#scenes" data-tab="scenes">Scenes</a>
         <a class="tab-btn" href="#badges" data-tab="badges">Badges</a>
+        <a class="tab-btn" href="#loadout" data-tab="loadout">Loadout</a>
         <a class="tab-btn" href="#meta" data-tab="meta">Meta</a>
         <a class="tab-btn" href="#players" data-tab="players">Leaderboard</a>
         <a class="tab-btn" href="#runs" data-tab="runs">Run Log</a>
@@ -149,6 +150,7 @@
         <div id="finder-boss-info" hidden><div id="finder-boss-body"></div><p class="card-note" id="hp-disclaimer"></p></div>
         <div id="finder-slots" class="finder-row"></div>
         <p class="card-note" id="finder-rush"></p>
+        <button type="button" class="finder-pick" data-send="finder">Send team to Loadout</button>
         <div id="finder-bonus" class="finder-row"></div>
         <div id="finder-traits" class="stage-badges"></div>
         <div id="finder-roles" class="finder-row"></div>
@@ -184,6 +186,11 @@
       
       <div class="card" id="badge-list"></div>
       <div class="badge-cols" id="badge-detail"></div>
+    </section>
+
+    <section id="tab-loadout" class="tab-panel">
+      <div class="card" id="load-summary"></div>
+      <div id="load-cards"></div>
     </section>
 
     <!-- META -->
@@ -357,6 +364,6 @@
     </div>
   </div>
 
-  <script type="module" src="js/app.js?v=35"></script>
+  <script type="module" src="js/app.js?v=39"></script>
 </body>
 </html>

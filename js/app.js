@@ -1,17 +1,19 @@
-import { EVENT_DATA } from "./data.js?v=35";
-import { EVENT_META, STAGE_CONFIG } from "./config.js?v=35";
-import { renderOverview } from "./tabs/overview.js?v=35";
-import { renderStages } from "./tabs/stages.js?v=35";
-import { renderMeta } from "./tabs/meta.js?v=35";
-import { renderLeaderboard, renderRuns } from "./tabs/tables.js?v=35";
+import { EVENT_DATA } from "./data.js?v=39";
+import { EVENT_META, STAGE_CONFIG } from "./config.js?v=39";
+import { renderOverview } from "./tabs/overview.js?v=39";
+import { renderStages } from "./tabs/stages.js?v=39";
+import { renderMeta } from "./tabs/meta.js?v=39";
+import { renderLeaderboard, renderRuns } from "./tabs/tables.js?v=39";
 
-import { renderFinder } from "./tabs/finder.js?v=35";
+import { renderFinder } from "./tabs/finder.js?v=39";
 
-import { renderCharacters } from "./tabs/characters.js?v=35";
+import { renderCharacters } from "./tabs/characters.js?v=39";
 
-import { renderScenes } from "./tabs/scenes.js?v=35";
+import { renderScenes } from "./tabs/scenes.js?v=39";
 
-import { renderBadges } from "./tabs/badges.js?v=35";
+import { renderBadges } from "./tabs/badges.js?v=39";
+
+import { renderLoadout } from "./tabs/loadout.js?v=39";
 
 // Init static metadata
 document.getElementById("page-title").textContent = EVENT_META.title;
@@ -88,6 +90,7 @@ renderFinder();
 renderCharacters();
 renderScenes();
 renderBadges();
+renderLoadout();
 renderMeta();
 renderLeaderboard();
 renderRuns();

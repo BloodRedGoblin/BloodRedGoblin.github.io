@@ -1,5 +1,5 @@
 // Guild tags and target scope. Manual entries win over the automatic guess.
-import { CHARACTERS, KEYWORDS } from "../characters.js?v=35";
+import { CHARACTERS, KEYWORDS } from "../characters.js?v=39";
 
 // your own list: name -> tags
 export const GUILD_TAGS = {

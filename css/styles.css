@@ -878,3 +878,116 @@ abbr[data-tip]{color:#fbbf24;cursor:help;text-decoration:underline dotted}
 .gem-info{margin-top:8px;padding:8px 10px;min-height:92px;border:1px solid #1e293b;border-radius:8px;font-size:13px}
 .gem-info p{margin:4px 0}
 .stat-table td,.stat-table th{padding:6px 6px}
+.unlocks{list-style:none;padding:0;margin:0 0 10px;font-size:12px}
+.unlocks li{opacity:.45}.unlocks li.on{opacity:1}
+.unlocks b{display:inline-block;min-width:44px}
+.gem-group{margin-top:8px}
+.gem-group>small.Epic{color:#c084fc}.gem-group>small.Legendary{color:#fbbf24}
+.gem.dim{opacity:.35;filter:none;background:none;border-color:#6b21a8}
+.gem.dim img{filter:grayscale(.7)}
+.gem.gold.dim{border-color:#a16207}
+#scene-sets[hidden]{display:none}
+.set-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:8px}
+.set-row{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:10px;border:1px solid #334155;border-radius:10px;background:none;color:inherit;cursor:pointer}
+.set-row:hover{border-color:#fbbf24}
+.set-row img{width:96px;border-radius:6px;flex:none}
+.set-row>span{display:flex;flex-direction:column;gap:4px;font-size:13px}
+.set-row b{font-size:15px}
+.set-row i{font-style:normal}
+
+/* phones */
+@media(max-width:700px){
+  html,body{overflow-x:hidden}
+  .topbar-inner{flex-wrap:wrap;height:auto;gap:4px;padding:6px 10px}
+  .nav-tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;width:100%;justify-content:flex-start;scrollbar-width:none}
+  .nav-tabs .tab-btn{flex:none;padding:10px 12px}
+  main{padding-left:10px;padding-right:10px}
+  .table-wrap{overflow-x:auto}
+  .set-list,.badge-cols,.char-kit,.scene-cols{grid-template-columns:1fr}
+  .set-row img{width:72px}
+  .char-side{max-height:300px;overflow-y:auto}
+  #char-sheet .char-stats{grid-template-columns:repeat(2,1fr)}
+  .char-head>img{width:100%;max-width:320px}
+  .finder-team{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .finder-slot{flex-basis:30%}
+  #scene-sets{grid-template-columns:repeat(3,1fr)}
+  .stat-table{font-size:12px}
+  .finder-pick{min-height:34px}
+}
+
+/* phones, round 2: must stay at the end of the file, earlier rules would override it */
+@media(max-width:700px){
+  .char-layout{grid-template-columns:minmax(0,1fr)}
+  .char-side,#char-sheet{max-height:none;width:auto;min-width:0}
+  .char-side{max-height:300px}
+  .char-kit{grid-template-columns:minmax(0,1fr)}
+
+  .nav-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;overflow:visible}
+  .nav-tabs .tab-btn{padding:8px 2px;font-size:12px;text-align:center}
+
+  .grid-2,.insights-grid{grid-template-columns:minmax(0,1fr)}
+  .grid-2>*,.card{min-width:0}
+  .card-header{flex-direction:column;align-items:flex-start;gap:6px}
+  .card-header .inline-controls{flex-wrap:wrap}
+  .chart-wrap{min-width:0;overflow:hidden}
+  .chart-wrap canvas{max-width:100%}
+  #top5-wrap{overflow-x:auto;font-size:12px}
+  #top5-wrap th,#top5-wrap td{padding:6px 4px}
+
+  /* team suggestions: one card per team instead of table columns */
+  #finder table,#finder tbody,#finder tr,#finder td{display:block;min-width:0}
+  #finder thead{display:flex;justify-content:flex-end}
+  #finder thead tr{display:flex;gap:12px}
+  #finder thead th{display:none}
+  #finder thead th[data-sort]{display:block}
+  #finder tr{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #1e293b}
+  #finder td{padding:0;border:0}
+  #finder td:first-child{width:100%}
+  #finder td:nth-child(3)::before{content:"Rush "}
+  #finder td:nth-child(4)::before{content:"Damage "}
+  #finder td:nth-child(5)::before{content:"Runs "}
+  #finder td:nth-child(6)::before{content:"Kills "}
+  .finder-team{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .finder-team span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+}
+#load-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:8px;margin-top:10px}
+.load-card{margin:0;padding:10px;font-size:12px}
+.load-head{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.load-head img,.load-head span{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;border:1px solid #334155}
+.load-head select{min-width:0;flex:1}
+.load-card table{width:100%}
+.load-card th,.load-card td{padding:3px 2px;font-size:11px}
+.load-block{border-top:1px solid #1e293b;margin-top:8px;padding-top:6px}
+.load-block img{width:36px;height:36px;object-fit:cover;border-radius:4px;margin-right:3px}
+.load-block p{margin:4px 0}
+.send-bar{justify-content:flex-end}
+.send-bar small{width:auto}
+
+@media(max-width:700px){
+  .nav-tabs{grid-template-columns:repeat(3,1fr)}
+  .kit-bar{flex-direction:column;align-items:flex-start;gap:8px}
+  .kit-bar .segmented{width:100%}
+  .kit-bar .segmented button{flex:1;padding:6px 4px}
+  .meta-matrix-layout{grid-template-columns:minmax(0,1fr)}
+  .meta-matrix-layout>*,.meta-quadrants,.meta-quadrants>*{min-width:0;max-width:100%}
+  .meta-matrix-chart-wrap{overflow:hidden;min-height:320px}
+  .meta-matrix-chart-wrap canvas{max-width:100%}
+
+  /* leaderboard and run log: one card per row */
+  table:has(#leaderboard-body),table:has(#runs-body),#leaderboard-body,#runs-body{display:block;width:100%;min-width:0}
+  table:has(#leaderboard-body) thead,table:has(#runs-body) thead{display:block}
+  table:has(#leaderboard-body) thead tr,table:has(#runs-body) thead tr{display:flex;flex-wrap:wrap;gap:2px}
+  table:has(#leaderboard-body) th,table:has(#runs-body) th{padding:6px;text-align:left}
+  #leaderboard-body tr,#runs-body tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:8px 0;border-bottom:1px solid #1e293b}
+  #leaderboard-body td,#runs-body td{padding:0 2px;border:0;text-align:left;font-size:12px;min-width:0;white-space:normal}
+  #leaderboard-body td:nth-child(2){grid-column:span 2;font-weight:700}
+  #leaderboard-body td:nth-child(n+3)::before,#runs-body td:nth-child(-n+2)::before{display:block;opacity:.5;font-size:10px}
+  #leaderboard-body td:nth-child(3)::before{content:"Runs"}
+  #leaderboard-body td:nth-child(4)::before{content:"Total"}
+  #leaderboard-body td:nth-child(5)::before{content:"Avg"}
+  #leaderboard-body td:nth-child(6)::before{content:"Best"}
+  #leaderboard-body td:nth-child(7)::before{content:"Kills"}
+  #runs-body td:nth-child(1)::before{content:"Day"}
+  #runs-body td:nth-child(2)::before{content:"Round"}
+  #runs-body td:nth-child(7){grid-column:1/-1}
+}

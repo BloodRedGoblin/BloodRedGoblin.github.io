@@ -1,9 +1,10 @@
-import { EVENT_DATA } from "../data.js?v=35";
-import { STAGE_CONFIG, ROLES, TEAMS } from "../config.js?v=35";
-import { showBossInfo } from "./stages.js?v=35";
-import { showCharacter } from "./characters.js?v=35";
-import { CHARACTERS } from "../characters.js?v=35";
-import { adjustedScore, fmtPct } from "../core/score.js?v=35";
+import { provide } from "../core/team.js?v=39";
+import { EVENT_DATA } from "../data.js?v=39";
+import { STAGE_CONFIG, ROLES, TEAMS } from "../config.js?v=39";
+import { showBossInfo } from "./stages.js?v=39";
+import { showCharacter } from "./characters.js?v=39";
+import { CHARACTERS } from "../characters.js?v=39";
+import { adjustedScore, fmtPct } from "../core/score.js?v=39";
 
 const slots = Array(5).fill(null);
 let sort = "score";
@@ -84,6 +85,8 @@ function render() {
     <td class="num">${t.runs.length}</td><td class="num">${t.runs.filter((r) => r.k).length}</td></tr>`).join("")
     || `<tr><td colspan="6">Nobody has played this combination yet. Remove a pick to see alternatives.</td></tr>`;
 }
+
+provide("finder", () => (slots.some(Boolean) ? [...slots] : null));
 
 export function renderFinder() {
   $("finder").addEventListener("click", (e) => {
