@@ -1,5 +1,5 @@
 // Guild tags and target scope. Manual entries win over the automatic guess.
-import { CHARACTERS, KEYWORDS } from "../characters.js?v=25";
+import { CHARACTERS, KEYWORDS } from "../characters.js?v=35";
 
 // your own list: name -> tags
 export const GUILD_TAGS = {
@@ -35,7 +35,8 @@ export function scopeOf(name, ability) {
   const found = new Set();
   for (const m of t.matchAll(/\b(all )?(enemies|allies) within (\d+) tiles?/gi))
     found.add(`${/allies/i.test(m[2]) ? "Allies" : "Area"} · ${m[3]} tile${m[3] > 1 ? "s" : ""}`);
-  if (/\ball enemies\b(?! (within|except|in ))/i.test(t)) found.add("All enemies");
+  for (const m of t.matchAll(/(\d+)-tile radius/gi)) found.add(`Area · ${m[1]} tiles`);
+  if (/\ball enemies\b(?! (within|except|inside|in ))/i.test(t)) found.add("All enemies");
   if (/\ball allies\b(?! (within|in ))/i.test(t)) found.add("All allies");
   if (/\b(one|a single) enemy\b/i.test(t)) found.add("Single target");
   if (found.size) return { label: [...found].join(" + "), sure: true };

@@ -1,9 +1,9 @@
-import { EVENT_DATA } from "../data.js?v=25";
-import { STAGE_CONFIG, ROLES, TEAMS } from "../config.js?v=25";
-import { showBossInfo } from "./stages.js?v=25";
-import { showCharacter } from "./characters.js?v=25";
-import { CHARACTERS } from "../characters.js?v=25";
-import { adjustedScore, fmtPct } from "../core/score.js?v=25";
+import { EVENT_DATA } from "../data.js?v=35";
+import { STAGE_CONFIG, ROLES, TEAMS } from "../config.js?v=35";
+import { showBossInfo } from "./stages.js?v=35";
+import { showCharacter } from "./characters.js?v=35";
+import { CHARACTERS } from "../characters.js?v=35";
+import { adjustedScore, fmtPct } from "../core/score.js?v=35";
 
 const slots = Array(5).fill(null);
 let sort = "score";

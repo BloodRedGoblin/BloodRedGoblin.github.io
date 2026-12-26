@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
   <title>Blazing Onslaught 4 · Guild Event Archive</title>
-  <link rel="stylesheet" href="css/styles.css?v=25" />
+  <link rel="stylesheet" href="css/styles.css?v=35" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 </head>
 <body>
@@ -13,12 +13,14 @@
     <div class="topbar-inner">
       <div class="brand"><span class="brand-dot"></span> Guild Event Archive <span class="event-chip" id="page-title"></span></div>
       <nav class="nav-tabs">
-        <button class="tab-btn active" data-tab="overview">Overview</button>
-        <button class="tab-btn" data-tab="finder">Teams &amp; Bosses</button>
-        <button class="tab-btn" data-tab="characters">Characters</button>
-        <button class="tab-btn" data-tab="meta">Meta</button>
-        <button class="tab-btn" data-tab="players">Leaderboard</button>
-        <button class="tab-btn" data-tab="runs">Run Log</button>
+        <a class="tab-btn active" href="#overview" data-tab="overview">Overview</a>
+        <a class="tab-btn" href="#finder" data-tab="finder">Teams &amp; Bosses</a>
+        <a class="tab-btn" href="#characters" data-tab="characters">Characters</a>
+        <a class="tab-btn" href="#scenes" data-tab="scenes">Scenes</a>
+        <a class="tab-btn" href="#badges" data-tab="badges">Badges</a>
+        <a class="tab-btn" href="#meta" data-tab="meta">Meta</a>
+        <a class="tab-btn" href="#players" data-tab="players">Leaderboard</a>
+        <a class="tab-btn" href="#runs" data-tab="runs">Run Log</a>
       </nav>
     </div>
   </header>
@@ -171,6 +173,17 @@
       </div>
       <div class="card" id="char-sheet" hidden></div>
     </div>
+    </section>
+
+    <section id="tab-scenes" class="tab-panel">
+      <div id="scene-sets"></div>
+      <div id="scene-detail"></div>
+    </section>
+
+    <section id="tab-badges" class="tab-panel">
+      
+      <div class="card" id="badge-list"></div>
+      <div class="badge-cols" id="badge-detail"></div>
     </section>
 
     <!-- META -->
@@ -344,6 +357,6 @@
     </div>
   </div>
 
-  <script type="module" src="js/app.js?v=25"></script>
+  <script type="module" src="js/app.js?v=35"></script>
 </body>
 </html>

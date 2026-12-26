@@ -1,6 +1,6 @@
-import { EVENT_DATA } from "../data.js?v=25";
-import { EVENT_META, STAGE_CONFIG } from "../config.js?v=25";
-import { fmtShort, fmtDur, mountChart, baseScales, getHourFromRow, formatHourLabel } from "../core/format.js?v=25";
+import { EVENT_DATA } from "../data.js?v=35";
+import { EVENT_META, STAGE_CONFIG } from "../config.js?v=35";
+import { fmtShort, fmtDur, mountChart, baseScales, getHourFromRow, formatHourLabel } from "../core/format.js?v=35";
 
 let showAllTop = false;
 let use12h = false;

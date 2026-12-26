@@ -1,13 +1,17 @@
-import { EVENT_DATA } from "./data.js?v=25";
-import { EVENT_META, STAGE_CONFIG } from "./config.js?v=25";
-import { renderOverview } from "./tabs/overview.js?v=25";
-import { renderStages } from "./tabs/stages.js?v=25";
-import { renderMeta } from "./tabs/meta.js?v=25";
-import { renderLeaderboard, renderRuns } from "./tabs/tables.js?v=25";
+import { EVENT_DATA } from "./data.js?v=35";
+import { EVENT_META, STAGE_CONFIG } from "./config.js?v=35";
+import { renderOverview } from "./tabs/overview.js?v=35";
+import { renderStages } from "./tabs/stages.js?v=35";
+import { renderMeta } from "./tabs/meta.js?v=35";
+import { renderLeaderboard, renderRuns } from "./tabs/tables.js?v=35";
 
-import { renderFinder } from "./tabs/finder.js?v=25";
+import { renderFinder } from "./tabs/finder.js?v=35";
 
-import { renderCharacters } from "./tabs/characters.js?v=25";
+import { renderCharacters } from "./tabs/characters.js?v=35";
+
+import { renderScenes } from "./tabs/scenes.js?v=35";
+
+import { renderBadges } from "./tabs/badges.js?v=35";
 
 // Init static metadata
 document.getElementById("page-title").textContent = EVENT_META.title;
@@ -43,7 +47,9 @@ const showTab = (name) => {
   document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === `tab-${name}`));
 };
 const activeTab = () => tabs.find((b) => b.classList.contains("active"))?.dataset.tab;
-tabs.forEach((btn) => btn.addEventListener("click", () => {
+tabs.forEach((btn) => btn.addEventListener("click", (e) => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
   if (btn.dataset.tab === activeTab()) return;
   showTab(btn.dataset.tab);
   history.pushState(null, "", `#${btn.dataset.tab}`);
@@ -80,6 +86,8 @@ renderOverview();
 renderStages();
 renderFinder();
 renderCharacters();
+renderScenes();
+renderBadges();
 renderMeta();
 renderLeaderboard();
 renderRuns();

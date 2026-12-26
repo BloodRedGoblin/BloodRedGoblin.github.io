@@ -82,7 +82,7 @@ export const CHARACTERS = {
     "levels": []
    }
   ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured. Kit text may predate the latest skill changes."
+  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured."
  },
  "Caesar Zeppeli": {
   "rarity": "SSR",
@@ -268,7 +268,7 @@ export const CHARACTERS = {
    {
     "slot": "Ultimate (variant 2, from S1)",
     "name": "Finished Now",
-    "text": "Single-target strike for 1800% of Attack. If the target is Isolated (no allies within 1 tile), it also takes 30% of its missing HP as extra damage, capped at 500% of Diavolo's Attack.",
+    "text": "Single-target strike for 1800% of Attack. If the target is Isolated, it also takes 30% of its missing HP as extra damage, capped at 500% of Diavolo's Attack.",
     "levels": [
      "1900%, 35% of missing HP.",
      "2000%, 40%.",
@@ -278,7 +278,7 @@ export const CHARACTERS = {
    {
     "slot": "Skill",
     "name": "Unavoidable Blow",
-    "text": "Teleports to the target from up to 8 tiles away, deals 400% of Attack and applies 10 stacks of Grievous Wound (-5% healing received per stack, 10 s). Afterwards he appears behind the target. Cooldown 18 s.",
+    "text": "Teleports to the target from up to 8 tiles away, deals 400% of Attack and applies 10 stacks of Grievous Wound. Afterwards he appears behind the target. Cooldown 18 s.",
     "levels": [
      "cooldown 14 s, 450%.",
      "cooldown 10 s, 500%."
@@ -318,7 +318,7 @@ export const CHARACTERS = {
     "levels": []
    }
   ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured. Kit text may predate the latest skill changes."
+  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured."
  },
  "Ermes": {
   "rarity": "SSR",
@@ -473,7 +473,7 @@ export const CHARACTERS = {
     "levels": []
    }
   ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured. Kit text may predate the latest skill changes."
+  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured."
  },
  "Giorno Giovanna": {
   "rarity": "SSR",
@@ -499,7 +499,7 @@ export const CHARACTERS = {
     "levels": [
      "heal 55%, Regeneration 35% of Giorno’s Max HP.",
      "60%, 40%.",
-     "70%, 50%. The Lv. 1 Regeneration value comes from the in-game keyword text."
+     "70%, 50%. The Lv."
     ]
    },
    {
@@ -626,7 +626,7 @@ export const CHARACTERS = {
     "levels": []
    }
   ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured. Kit text may predate the latest skill changes."
+  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured."
  },
  "Jotaro Kujo": {
   "rarity": "SSR",
@@ -679,7 +679,7 @@ export const CHARACTERS = {
     "text": "+10% Attack and Max HP. When his HP falls below 50% he gains Punish Evil for 5 s (cooldown 60 s). Punish Evil is a buff: +20% Crit Rate, Damage Reduction and Effect Resistance, and 10% of Max HP restored per second.",
     "levels": [
      "+15%, cooldown 45 s.",
-     "+20%, 30 s. The Punish Evil effect comes from the in-game keyword text."
+     "+20%, 30 s."
     ]
    },
    {
@@ -707,7 +707,7 @@ export const CHARACTERS = {
     "levels": []
    }
   ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured. Kit text may predate the latest skill changes."
+  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured."
  },
  "Koichi": {
   "rarity": "SSR",
@@ -733,7 +733,7 @@ export const CHARACTERS = {
     "levels": [
      "Onomatopoeia damage 290% of Attack per second, final hit 580%.",
      "300%, 600%.",
-     "320%, 640%. The Lv. 1 values come from the in-game keyword text of Onomatopoeia."
+     "320%, 640%. The Lv."
     ]
    },
    {
@@ -852,7 +852,7 @@ export const CHARACTERS = {
     "levels": []
    }
   ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured. Kit text may predate the latest skill changes.",
+  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured.",
   "fullName": "Mohammed Avdol"
  },
  "Kakyoin Noriaki": {
@@ -924,7 +924,7 @@ export const CHARACTERS = {
     "levels": []
    }
   ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured. Kit text may predate the latest skill changes.",
+  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured.",
   "fullName": "Noriaki Kakyoin"
  },
  "Prosciutto": {
@@ -1096,8 +1096,9 @@ export const CHARACTERS = {
     "levels": [
      "1300%–2000%.",
      "1400%–2200%.",
-     "1500%–2400%. How the damage scales between the minimum and the maximum with the target’s Energy is not known and hard to test."
-    ]
+     "1500%–2400%."
+    ],
+    "note": "How the damage scales between the minimum and the maximum with the target’s Energy is not known and hard to test."
    },
    {
     "slot": "Skill",
@@ -1142,7 +1143,7 @@ export const CHARACTERS = {
     "levels": []
    }
   ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured. Kit text may predate the latest skill changes.",
+  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured.",
   "oldStats": true,
   "fullName": "Akira Otoishi"
  },
@@ -1490,7 +1491,7 @@ export const CHARACTERS = {
     "levels": []
    }
   ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured. Kit text may predate the latest skill changes.",
+  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured.",
   "oldStats": true,
   "fullName": "Guido Mista"
  },
@@ -1616,11 +1617,12 @@ export const CHARACTERS = {
    {
     "slot": "Passive 3 (★5)",
     "name": "Swift Reload",
-    "text": "Shortens the Ultimate’s channel time. The supplied text says “to 0.5 s”, but we assume it means “by 0.5 s”, because the Ultimate channels for 3 s. [Assumption]",
+    "text": "Shortens the Ultimate’s channel time. The supplied text says “to 0.5 s”, because the Ultimate channels for 3 s.",
     "levels": [
      "1 s (assumed: by 1 s).",
      "1.5 s (assumed: by 1.5 s)."
-    ]
+    ],
+    "note": "5 s”, but we assume it means “by 0. [Assumption]"
    }
   ],
   "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured. Kit text may predate the latest skill changes."
@@ -1716,7 +1718,7 @@ export const CHARACTERS = {
     "levels": [
      "Crit Res penalty of Unlucky Spot 4,000.",
      "4,250.",
-     "4,500. The Lv. 1 value comes from the in-game keyword text."
+     "4,500. The Lv."
     ]
    },
    {
@@ -1961,7 +1963,7 @@ export const CHARACTERS = {
     "levels": []
    }
   ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured. Kit text may predate the latest skill changes.",
+  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured.",
   "oldStats": true
  },
  "Mario Zucchero": {
@@ -2231,7 +2233,7 @@ export const CHARACTERS = {
     "levels": []
    }
   ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured. Kit text may predate the latest skill changes.",
+  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured.",
   "oldStats": true,
   "fullName": "Narancia Ghirga"
  },
@@ -2373,7 +2375,7 @@ export const CHARACTERS = {
     "levels": []
    }
   ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured. Kit text may predate the latest skill changes.",
+  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured.",
   "oldStats": true
  },
  "Speedwagon": {
@@ -2568,8 +2570,9 @@ export const CHARACTERS = {
     "text": "On dealing damage he applies 1 stack of Meat Invade to the target. For every unit in the battle affected by Meat Invade, he restores 1% of Max HP per 2 s.",
     "levels": [
      "1.5% (assumed per 2 s as well).",
-     "2% (assumed per 2 s). We assume the interval is 2 s at every level, because most healing in the game works per 2 s. [Assumption]"
-    ]
+     "2% (assumed per 2 s)."
+    ],
+    "note": "We assume the interval is 2 s at every level, because most healing in the game works per 2 s. [Assumption]"
    }
   ],
   "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured. Kit text may predate the latest skill changes."
@@ -2643,7 +2646,7 @@ export const CHARACTERS = {
     "levels": []
    }
   ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured. Kit text may predate the latest skill changes.",
+  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured.",
   "oldStats": true
  },
  "Sportsmaxx": {
@@ -2837,10 +2840,11 @@ export const CHARACTERS = {
     "name": "Welcome!",
     "text": "When casting the Ultimate he restores Energy to all affected allies for 5 s. Passive healing does not restore Energy.",
     "levels": [
-     "20 Energy per second for 5 s, i.e. 100 in total. [Assumption]",
+     "20 Energy per second for 5 s, i.e. 100 in total.",
      "30 per second.",
      "40 per second."
-    ]
+    ],
+    "note": "[Assumption]"
    }
   ],
   "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured. Kit text may predate the latest skill changes."
@@ -2980,7 +2984,7 @@ export const CHARACTERS = {
     "levels": []
    }
   ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured. Kit text may predate the latest skill changes.",
+  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured.",
   "oldStats": true,
   "fullName": "Will A. Zeppeli"
  },
@@ -3383,7 +3387,7 @@ export const CHARACTERS = {
     "levels": []
    }
   ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured. Kit text may predate the latest skill changes.",
+  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured.",
   "oldStats": true
  },
  "Rubber Soul": {
@@ -3415,11 +3419,12 @@ export const CHARACTERS = {
    {
     "slot": "Skill",
     "name": "I Have Luck On My Side",
-    "text": "Absorbs all Yellow Temperance stacks from enemies within 2 tiles. The in-game text says “2 stacks”; testing shows that enemies that are not directly adjacent are hit, so 2 tiles. Every absorbed stack heals Rubber Soul for 20% of his Defense. This removes all Yellow Temperance stacks from nearby enemies. Cooldown 14 s.",
+    "text": "Absorbs all Yellow Temperance stacks from enemies within 2 tiles. Every absorbed stack heals Rubber Soul for 20% of his Defense. This removes all Yellow Temperance stacks from nearby enemies. Cooldown 14 s.",
     "levels": [
      "cooldown 12 s, 30% of Defense per stack.",
      "cooldown 10 s, 40%."
-    ]
+    ],
+    "note": "The in-game text says “2 stacks”; testing shows that enemies that are not directly adjacent are hit, so 2 tiles."
    },
    {
     "slot": "Passive 1 (★2)",
