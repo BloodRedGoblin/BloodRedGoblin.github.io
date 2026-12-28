@@ -1,10 +1,10 @@
-import { provide } from "../core/team.js?v=39";
-import { EVENT_DATA } from "../data.js?v=39";
-import { STAGE_CONFIG, ROLES, TEAMS } from "../config.js?v=39";
-import { showBossInfo } from "./stages.js?v=39";
-import { showCharacter } from "./characters.js?v=39";
-import { CHARACTERS } from "../characters.js?v=39";
-import { adjustedScore, fmtPct } from "../core/score.js?v=39";
+import { provide, usedIn, state, refresh } from "../core/team.js?v=42";
+import { EVENT_DATA } from "../data.js?v=42";
+import { STAGE_CONFIG, ROLES, TEAMS } from "../config.js?v=42";
+import { showBossInfo } from "./stages.js?v=42";
+import { showCharacter } from "./characters.js?v=42";
+import { CHARACTERS } from "../characters.js?v=42";
+import { adjustedScore, fmtPct } from "../core/score.js?v=42";
 
 const slots = Array(5).fill(null);
 let sort = "score";
@@ -77,11 +77,11 @@ function render() {
   $("finder-roles").innerHTML = Object.keys(ROLES).map((r) =>
     `<button type="button" class="finder-pick${r === role ? " active" : ""}" data-role="${r}">${icon(r)}${r}</button>`).join("");
   $("finder-chars").innerHTML = ROLES[role].map((c) =>
-    `<button type="button" draggable="true" class="finder-tile${possible.has(c) ? "" : " faded"}${picked.includes(c) ? " picked" : ""}" data-toggle="${c}">${face(c)}<span>${short(c)}</span></button>`).join("");
+    `<button type="button" draggable="true" class="finder-tile${possible.has(c) ? "" : " faded"}${picked.includes(c) ? " picked" : ""}${usedIn(c) ? " taken" : ""}" data-toggle="${c}" title="${usedIn(c) ? `Already in Team ${usedIn(c)}` : c}">${face(c)}<span>${short(c)}</span></button>`).join("");
 
   $("finder-count").textContent = `${rows.length} recorded R10+ teams match${rows.length > 15 ? " (top 15 shown)" : ""}.`;
   $("finder-body").innerHTML = rows.slice(0, 15).map((t) => `
-    <tr><td><div class="finder-team">${[...t.runs[0].c].sort((a, b) => Object.keys(ROLES).indexOf(roleOf(a)) - Object.keys(ROLES).indexOf(roleOf(b))).map((c) => `<span class="${picked.includes(c) ? "picked" : ""}" title="Add or remove ${c}" data-toggle="${c}">${icon(roleOf(c))}${short(c)}</span>`).join("")}</div></td><td><button type="button" class="finder-pick" data-team="${t.runs[0].c.join("|")}">Use</button></td><td>${hasRush(t.runs[0].c) ? "✓" : "✗"}</td><td class="num">${t.score ? `<span class="${t.score.n < 3 ? "finder-thin" : ""}" title="Based on ${t.score.n} comparable run(s)">${fmtPct(t.score.value)}</span>` : "–"}</td>
+    <tr class="${t.runs[0].c.some((c) => usedIn(c)) ? "taken-row" : ""}"><td><div class="finder-team">${[...t.runs[0].c].sort((a, b) => Object.keys(ROLES).indexOf(roleOf(a)) - Object.keys(ROLES).indexOf(roleOf(b))).map((c) => `<span class="${picked.includes(c) ? "picked" : ""}" title="Add or remove ${c}" data-toggle="${c}">${icon(roleOf(c))}${short(c)}</span>`).join("")}</div></td><td><button type="button" class="finder-pick" data-team="${t.runs[0].c.join("|")}">Use</button></td><td>${hasRush(t.runs[0].c) ? "✓" : "✗"}</td><td class="num">${t.score ? `<span class="${t.score.n < 3 ? "finder-thin" : ""}" title="Based on ${t.score.n} comparable run(s)">${fmtPct(t.score.value)}</span>` : "–"}</td>
     <td class="num">${t.runs.length}</td><td class="num">${t.runs.filter((r) => r.k).length}</td></tr>`).join("")
     || `<tr><td colspan="6">Nobody has played this combination yet. Remove a pick to see alternatives.</td></tr>`;
 }
@@ -89,6 +89,14 @@ function render() {
 provide("finder", () => (slots.some(Boolean) ? [...slots] : null));
 
 export function renderFinder() {
+  $("finder").addEventListener("click", (e) => {
+    if (!e.target.closest("[data-load-team]")) return;
+    slots.splice(0, 5, ...state.teams[state.active].map((m) => m.char || null));
+    render();
+  });
+  refresh();
+  document.addEventListener("teamchange", render);
+  document.querySelector('[data-tab="finder"]').addEventListener("click", render);
   $("finder").addEventListener("click", (e) => {
     const th = e.target.closest("th[data-sort]");
     if (th) { sort = th.dataset.sort; render(); }

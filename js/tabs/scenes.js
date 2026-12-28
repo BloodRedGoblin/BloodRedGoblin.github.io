@@ -1,4 +1,4 @@
-import { provide, sendBar } from "../core/team.js?v=39";
+import { provide, sendBar } from "../core/team.js?v=42";
 const $ = (id) => document.getElementById(id);
 const SETS = ["I Cast Aside My Humanness", "The Greatest High Known to Man!", "Stone Ocean", "Do Something", "The Final Hamon", "I Decline", "The Hymn of Bravery", "The Taste of a Lie", "Gang-Star"];
 const slug = (n) => n.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");

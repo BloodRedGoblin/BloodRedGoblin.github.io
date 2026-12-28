@@ -1,4 +1,4 @@
-import { getCharacterAvatarPath, getRawCharacterFallbackPath } from "../config.js?v=39";
+import { getCharacterAvatarPath, getRawCharacterFallbackPath } from "../config.js?v=42";
 
 const avatarCache = new Map();
 

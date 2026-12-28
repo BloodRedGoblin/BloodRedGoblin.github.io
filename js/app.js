@@ -1,19 +1,21 @@
-import { EVENT_DATA } from "./data.js?v=39";
-import { EVENT_META, STAGE_CONFIG } from "./config.js?v=39";
-import { renderOverview } from "./tabs/overview.js?v=39";
-import { renderStages } from "./tabs/stages.js?v=39";
-import { renderMeta } from "./tabs/meta.js?v=39";
-import { renderLeaderboard, renderRuns } from "./tabs/tables.js?v=39";
+import { EVENT_DATA } from "./data.js?v=42";
+import { EVENT_META, STAGE_CONFIG } from "./config.js?v=42";
+import { renderOverview } from "./tabs/overview.js?v=42";
+import { renderStages } from "./tabs/stages.js?v=42";
+import { renderMeta } from "./tabs/meta.js?v=42";
+import { renderLeaderboard, renderRuns } from "./tabs/tables.js?v=42";
 
-import { renderFinder } from "./tabs/finder.js?v=39";
+import { renderFinder } from "./tabs/finder.js?v=42";
 
-import { renderCharacters } from "./tabs/characters.js?v=39";
+import { renderCharacters } from "./tabs/characters.js?v=42";
 
-import { renderScenes } from "./tabs/scenes.js?v=39";
+import { renderScenes } from "./tabs/scenes.js?v=42";
 
-import { renderBadges } from "./tabs/badges.js?v=39";
+import { renderBadges } from "./tabs/badges.js?v=42";
 
-import { renderLoadout } from "./tabs/loadout.js?v=39";
+import { renderLoadout } from "./tabs/loadout.js?v=42";
+
+import { state } from "./core/team.js?v=42";
 
 // Init static metadata
 document.getElementById("page-title").textContent = EVENT_META.title;
@@ -91,6 +93,8 @@ renderCharacters();
 renderScenes();
 renderBadges();
 renderLoadout();
+document.querySelectorAll("[data-unique]").forEach((b) => (b.checked = state.unique));
+document.querySelectorAll("#tab-finder [data-team-pick]").forEach((b) => b.classList.toggle("active", Number(b.dataset.teamPick) === state.active));
 renderMeta();
 renderLeaderboard();
 renderRuns();

@@ -1,8 +1,8 @@
-import { provide, sendBar } from "../core/team.js?v=39";
-import { guildTags, scopeOf } from "../core/tags.js?v=39";
-import { EDITS, UPGRADES } from "../upgrades.js?v=39";
-import { ROLES, TEAMS } from "../config.js?v=39";
-import { CHARACTERS, KEYWORDS } from "../characters.js?v=39";
+import { provide, sendBar } from "../core/team.js?v=42";
+import { guildTags, scopeOf } from "../core/tags.js?v=42";
+import { EDITS, UPGRADES } from "../upgrades.js?v=42";
+import { ROLES, TEAMS } from "../config.js?v=42";
+import { CHARACTERS, KEYWORDS } from "../characters.js?v=42";
 
 let role = "All";
 let guild = false;

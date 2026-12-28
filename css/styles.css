@@ -991,3 +991,19 @@ abbr[data-tip]{color:#fbbf24;cursor:help;text-decoration:underline dotted}
   #runs-body td:nth-child(2)::before{content:"Round"}
   #runs-body td:nth-child(7){grid-column:1/-1}
 }
+.team-pick{display:inline-flex;gap:4px}
+.team-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.team-tab{display:flex;flex-direction:column;gap:4px;padding:8px;border:1px solid #334155;border-radius:10px;background:none;color:inherit;cursor:pointer}
+.team-tab.active{border-color:#fbbf24}
+.team-tab span{display:flex;gap:3px}
+.team-tab img,.team-tab i{width:32px;height:32px;border-radius:50%;border:1px solid #334155}
+.finder-tile.taken{filter:grayscale(1);opacity:.3}
+tr.taken-row{opacity:.35}
+.slot-btn{position:relative;width:40px;height:40px;padding:2px;justify-content:center;border-radius:50%;cursor:pointer}
+.slot-btn img,.slot-preview img{width:100%;height:100%;border-radius:50%}
+.slot-btn i,.slot-preview i{font-style:normal;opacity:.6}
+.slot-btn em{position:absolute;right:-1px;top:-1px;width:10px;height:10px;border-radius:50%;background:#fb923c}
+.slot-btn.sent{outline:3px solid #4ade80}
+.slot-preview{display:flex;gap:4px}
+.slot-preview>span{width:36px;height:36px;border:1px solid #334155;border-radius:50%;display:grid;place-items:center}
+.send-bar em+em{display:none}
