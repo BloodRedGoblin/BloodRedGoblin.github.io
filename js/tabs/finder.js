@@ -1,10 +1,10 @@
-import { provide, usedIn, state, refresh } from "../core/team.js?v=42";
-import { EVENT_DATA } from "../data.js?v=42";
-import { STAGE_CONFIG, ROLES, TEAMS } from "../config.js?v=42";
-import { showBossInfo } from "./stages.js?v=42";
-import { showCharacter } from "./characters.js?v=42";
-import { CHARACTERS } from "../characters.js?v=42";
-import { adjustedScore, fmtPct } from "../core/score.js?v=42";
+import { provide, usedIn, state, refresh } from "../core/team.js?v=50";
+import { EVENT_DATA } from "../data.js?v=50";
+import { STAGE_CONFIG, ROLES, TEAMS } from "../config.js?v=50";
+import { showBossInfo } from "./stages.js?v=50";
+import { showCharacter } from "./characters.js?v=50";
+import { CHARACTERS } from "../characters.js?v=50";
+import { adjustedScore, fmtPct } from "../core/score.js?v=50";
 
 const slots = Array(5).fill(null);
 let sort = "score";

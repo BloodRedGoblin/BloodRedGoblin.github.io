@@ -11,9 +11,6 @@ export const CHARACTERS = {
    "Stealth"
   ],
   "stats": {
-   "Attack (Lv. 100)": "27,300",
-   "Defense (Lv. 100)": "7,897",
-   "HP (Lv. 100)": "284,400",
    "Energy at battle start": "400",
    "Energy regeneration per second": "21",
    "Movement speed": "300"
@@ -81,8 +78,7 @@ export const CHARACTERS = {
     "text": "Deals 0.3% more damage for each debuff stack.",
     "levels": []
    }
-  ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured."
+  ]
  },
  "Caesar Zeppeli": {
   "rarity": "SSR",
@@ -92,9 +88,6 @@ export const CHARACTERS = {
    "Special Attack"
   ],
   "stats": {
-   "Attack (Lv. 100)": "21,700",
-   "Defense (Lv. 100)": "6,788",
-   "HP (Lv. 100)": "245,300",
    "Energy at battle start": "200",
    "Energy regeneration per second": "15",
    "Movement speed": "300"
@@ -163,7 +156,6 @@ export const CHARACTERS = {
     "levels": []
    }
   ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured. Kit text may predate the latest skill changes.",
   "fullName": "Caesar Anthonio Zeppeli"
  },
  "Cioccolata": {
@@ -174,9 +166,6 @@ export const CHARACTERS = {
    "Mold Infection"
   ],
   "stats": {
-   "Attack (Lv. 100)": "20,800",
-   "Defense (Lv. 100)": "6,901",
-   "HP (Lv. 100)": "259,600",
    "Energy at battle start": "400",
    "Energy regeneration per second": "15",
    "Movement speed": "300"
@@ -234,8 +223,7 @@ export const CHARACTERS = {
     "text": "While in battle, all enemies with Mold take damage equal to 3% of Attack per second.",
     "levels": []
    }
-  ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured. Kit text may predate the latest skill changes."
+  ]
  },
  "Diavolo": {
   "rarity": "SSR",
@@ -247,9 +235,6 @@ export const CHARACTERS = {
    "Stealth"
   ],
   "stats": {
-   "Attack (Lv. 100)": "25,100",
-   "Defense (Lv. 100)": "8,964",
-   "HP (Lv. 100)": "333,100",
    "Energy at battle start": "500",
    "Energy regeneration per second": "18",
    "Movement speed": "300"
@@ -317,8 +302,7 @@ export const CHARACTERS = {
     "text": "While in battle, enemies within 1 tile lose 15% Defense.",
     "levels": []
    }
-  ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured."
+  ]
  },
  "Ermes": {
   "rarity": "SSR",
@@ -329,9 +313,6 @@ export const CHARACTERS = {
    "Forced Displacement"
   ],
   "stats": {
-   "Attack (Lv. 100)": "15,300",
-   "Defense (Lv. 100)": "12,900",
-   "HP (Lv. 100)": "353,100",
    "Energy at battle start": "600",
    "Energy regeneration per second": "25",
    "Movement speed": "300"
@@ -400,7 +381,6 @@ export const CHARACTERS = {
     "levels": []
    }
   ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured. Kit text may predate the latest skill changes.",
   "fullName": "Ermes Costello"
  },
  "F.F.": {
@@ -412,9 +392,6 @@ export const CHARACTERS = {
    "Sustained Damage"
   ],
   "stats": {
-   "Attack (Lv. 100)": "23,200",
-   "Defense (Lv. 100)": "7,628",
-   "HP (Lv. 100)": "267,400",
    "Energy at battle start": "800",
    "Energy regeneration per second": "15",
    "Movement speed": "300"
@@ -472,8 +449,7 @@ export const CHARACTERS = {
     "text": "Attacks against enemies with Micro Plankton ignore 10% of their Defense.",
     "levels": []
    }
-  ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured."
+  ]
  },
  "Giorno Giovanna": {
   "rarity": "SSR",
@@ -484,9 +460,6 @@ export const CHARACTERS = {
    "Damage Amplification"
   ],
   "stats": {
-   "Attack (Lv. 100)": "20,600",
-   "Defense (Lv. 100)": "8,465",
-   "HP (Lv. 100)": "300,900",
    "Energy at battle start": "400",
    "Energy regeneration per second": "15",
    "Movement speed": "300"
@@ -554,8 +527,7 @@ export const CHARACTERS = {
     "text": "Casting any Skill grants all allies 1 stack of Attack Up.",
     "levels": []
    }
-  ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured. Kit text may predate the latest skill changes."
+  ]
  },
  "Iggy": {
   "rarity": "SSR",
@@ -565,9 +537,6 @@ export const CHARACTERS = {
    "Cooperation"
   ],
   "stats": {
-   "Attack (Lv. 100)": "5,597",
-   "Defense (Lv. 100)": "3,726",
-   "HP (Lv. 100)": "112,900",
    "Energy at battle start": "600",
    "Energy regeneration per second": "22",
    "Movement speed": "350"
@@ -625,8 +594,7 @@ export const CHARACTERS = {
     "text": "When the sand shield breaks, restores 25% of missing HP.",
     "levels": []
    }
-  ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured."
+  ]
  },
  "Jotaro Kujo": {
   "rarity": "SSR",
@@ -636,9 +604,6 @@ export const CHARACTERS = {
    "Burst Damage"
   ],
   "stats": {
-   "Attack (Lv. 100)": "14,841",
-   "Defense (Lv. 100)": "5,554",
-   "HP (Lv. 100)": "188,648",
    "Energy at battle start": "700",
    "Energy regeneration per second": "30",
    "Movement speed": "300"
@@ -706,8 +671,7 @@ export const CHARACTERS = {
     "text": "Casting Skills grants 20% damage reduction for 3 s.",
     "levels": []
    }
-  ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured."
+  ]
  },
  "Koichi": {
   "rarity": "SSR",
@@ -718,9 +682,6 @@ export const CHARACTERS = {
    "Debuff"
   ],
   "stats": {
-   "Attack (Lv. 100)": "20,400",
-   "Defense (Lv. 100)": "7,010",
-   "HP (Lv. 100)": "263,900",
    "Energy at battle start": "400",
    "Energy regeneration per second": "15",
    "Movement speed": "300"
@@ -779,7 +740,6 @@ export const CHARACTERS = {
     "levels": []
    }
   ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured. Kit text may predate the latest skill changes.",
   "fullName": "Koichi Hirose"
  },
  "Avdol": {
@@ -791,9 +751,6 @@ export const CHARACTERS = {
    "Burn"
   ],
   "stats": {
-   "Attack (Lv. 100)": "25,000",
-   "Defense (Lv. 100)": "7,491",
-   "HP (Lv. 100)": "290,700",
    "Energy at battle start": "600",
    "Energy regeneration per second": "12",
    "Movement speed": "300"
@@ -852,7 +809,6 @@ export const CHARACTERS = {
     "levels": []
    }
   ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured.",
   "fullName": "Mohammed Avdol"
  },
  "Kakyoin Noriaki": {
@@ -863,9 +819,6 @@ export const CHARACTERS = {
    "Pursuit"
   ],
   "stats": {
-   "Attack (Lv. 100)": "–",
-   "Defense (Lv. 100)": "–",
-   "HP (Lv. 100)": "–",
    "Energy at battle start": "800",
    "Energy regeneration per second": "15",
    "Movement speed": "300"
@@ -924,7 +877,6 @@ export const CHARACTERS = {
     "levels": []
    }
   ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured.",
   "fullName": "Noriaki Kakyoin"
  },
  "Prosciutto": {
@@ -936,9 +888,6 @@ export const CHARACTERS = {
    "Execution"
   ],
   "stats": {
-   "Attack (Lv. 100)": "19,700",
-   "Defense (Lv. 100)": "7,163",
-   "HP (Lv. 100)": "286,000",
    "Energy at battle start": "800",
    "Energy regeneration per second": "30",
    "Movement speed": "300"
@@ -996,8 +945,7 @@ export const CHARACTERS = {
     "text": "All attacks deal 6% more damage to enemies with Senility.",
     "levels": []
    }
-  ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured. Kit text may predate the latest skill changes."
+  ]
  },
  "Young Joseph": {
   "rarity": "SSR",
@@ -1008,9 +956,6 @@ export const CHARACTERS = {
    "Crowd Control"
   ],
   "stats": {
-   "Attack (Lv. 100)": "–",
-   "Defense (Lv. 100)": "–",
-   "HP (Lv. 100)": "–",
    "Energy at battle start": "–",
    "Energy regeneration per second": "–",
    "Movement speed": "–"
@@ -1069,7 +1014,6 @@ export const CHARACTERS = {
     "levels": []
    }
   ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured. Kit text may predate the latest skill changes.",
   "fullName": "Joseph Joestar (Young)"
  },
  "Akira": {
@@ -1081,9 +1025,6 @@ export const CHARACTERS = {
    "Energy Drain"
   ],
   "stats": {
-   "Attack (Lv. 100)": "20,100",
-   "Defense (Lv. 100)": "6,746",
-   "HP (Lv. 100)": "249,000",
    "Energy at battle start": "400",
    "Energy regeneration per second": "32",
    "Movement speed": "300"
@@ -1143,8 +1084,6 @@ export const CHARACTERS = {
     "levels": []
    }
   ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured.",
-  "oldStats": true,
   "fullName": "Akira Otoishi"
  },
  "Captain Dragon": {
@@ -1155,9 +1094,6 @@ export const CHARACTERS = {
    "Burst Damage"
   ],
   "stats": {
-   "Attack (Lv. 100)": "19,100",
-   "Defense (Lv. 100)": "6,468",
-   "HP (Lv. 100)": "242,300",
    "Energy at battle start": "400",
    "Energy regeneration per second": "15",
    "Movement speed": "300"
@@ -1209,8 +1145,7 @@ export const CHARACTERS = {
      "120%."
     ]
    }
-  ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured. Kit text may predate the latest skill changes."
+  ]
  },
  "Chaka": {
   "rarity": "SR",
@@ -1221,9 +1156,6 @@ export const CHARACTERS = {
    "Confusion"
   ],
   "stats": {
-   "Attack (Lv. 100)": "19,300",
-   "Defense (Lv. 100)": "6,664",
-   "HP (Lv. 100)": "256,800",
    "Energy at battle start": "200",
    "Energy regeneration per second": "25",
    "Movement speed": "300"
@@ -1275,8 +1207,7 @@ export const CHARACTERS = {
      "5 s."
     ]
    }
-  ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured. Kit text may predate the latest skill changes."
+  ]
  },
  "Formaggio": {
   "rarity": "SR",
@@ -1287,9 +1218,6 @@ export const CHARACTERS = {
    "Stealth"
   ],
   "stats": {
-   "Attack (Lv. 100)": "19,800",
-   "Defense (Lv. 100)": "6,847",
-   "HP (Lv. 100)": "252,800",
    "Energy at battle start": "400",
    "Energy regeneration per second": "21",
    "Movement speed": "300"
@@ -1341,8 +1269,7 @@ export const CHARACTERS = {
      "200."
     ]
    }
-  ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured. Kit text may predate the latest skill changes."
+  ]
  },
  "Ghiacco": {
   "rarity": "SR",
@@ -1353,9 +1280,6 @@ export const CHARACTERS = {
    "Crowd Control"
   ],
   "stats": {
-   "Attack (Lv. 100)": "11,700",
-   "Defense (Lv. 100)": "10,700",
-   "HP (Lv. 100)": "314,200",
    "Energy at battle start": "400",
    "Energy regeneration per second": "25",
    "Movement speed": "300"
@@ -1408,7 +1332,6 @@ export const CHARACTERS = {
     ]
    }
   ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured. Kit text may predate the latest skill changes.",
   "fullName": "Ghiaccio"
  },
  "Mista": {
@@ -1420,9 +1343,6 @@ export const CHARACTERS = {
    "Crit Boost"
   ],
   "stats": {
-   "Attack (Lv. 100)": "22,000",
-   "Defense (Lv. 100)": "7,140",
-   "HP (Lv. 100)": "247,500",
    "Energy at battle start": "600",
    "Energy regeneration per second": "30",
    "Movement speed": "300"
@@ -1491,8 +1411,6 @@ export const CHARACTERS = {
     "levels": []
    }
   ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured.",
-  "oldStats": true,
   "fullName": "Guido Mista"
  },
  "Hol Horse": {
@@ -1504,9 +1422,6 @@ export const CHARACTERS = {
    "Percentage Damage"
   ],
   "stats": {
-   "Attack (Lv. 100)": "26,600",
-   "Defense (Lv. 100)": "7,555",
-   "HP (Lv. 100)": "260,500",
    "Energy at battle start": "0",
    "Energy regeneration per second": "20",
    "Movement speed": "300"
@@ -1558,8 +1473,7 @@ export const CHARACTERS = {
      "45%."
     ]
    }
-  ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured. Kit text may predate the latest skill changes."
+  ]
  },
  "Johngalli A.": {
   "rarity": "SR",
@@ -1569,9 +1483,6 @@ export const CHARACTERS = {
    "Snipe"
   ],
   "stats": {
-   "Attack (Lv. 100)": "20,500",
-   "Defense (Lv. 100)": "6,601",
-   "HP (Lv. 100)": "234,700",
    "Energy at battle start": "0",
    "Energy regeneration per second": "25",
    "Movement speed": "200"
@@ -1624,8 +1535,7 @@ export const CHARACTERS = {
     ],
     "note": "5 s”, but we assume it means “by 0. [Assumption]"
    }
-  ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured. Kit text may predate the latest skill changes."
+  ]
  },
  "Keicho": {
   "rarity": "SR",
@@ -1636,9 +1546,6 @@ export const CHARACTERS = {
    "Burn"
   ],
   "stats": {
-   "Attack (Lv. 100)": "20,700",
-   "Defense (Lv. 100)": "6,552",
-   "HP (Lv. 100)": "229,500",
    "Energy at battle start": "500",
    "Energy regeneration per second": "12",
    "Movement speed": "300"
@@ -1691,7 +1598,6 @@ export const CHARACTERS = {
     ]
    }
   ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured. Kit text may predate the latest skill changes.",
   "fullName": "Keicho Nijimura"
  },
  "Kenzou": {
@@ -1703,9 +1609,6 @@ export const CHARACTERS = {
    "Crowd Control"
   ],
   "stats": {
-   "Attack (Lv. 100)": "16,900",
-   "Defense (Lv. 100)": "7,539",
-   "HP (Lv. 100)": "266,700",
    "Energy at battle start": "400",
    "Energy regeneration per second": "19",
    "Movement speed": "300"
@@ -1757,8 +1660,7 @@ export const CHARACTERS = {
      "5 s."
     ]
    }
-  ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured. Kit text may predate the latest skill changes."
+  ]
  },
  "Lang Rangler": {
   "rarity": "SR",
@@ -1769,9 +1671,6 @@ export const CHARACTERS = {
    "Crowd Control"
   ],
   "stats": {
-   "Attack (Lv. 100)": "17,400",
-   "Defense (Lv. 100)": "7,378",
-   "HP (Lv. 100)": "260,700",
    "Energy at battle start": "400",
    "Energy regeneration per second": "15",
    "Movement speed": "300"
@@ -1823,8 +1722,7 @@ export const CHARACTERS = {
      "50, 30%."
     ]
    }
-  ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured. Kit text may predate the latest skill changes."
+  ]
  },
  "Leona Abbachio": {
   "rarity": "SR",
@@ -1834,9 +1732,6 @@ export const CHARACTERS = {
    "Defense Up"
   ],
   "stats": {
-   "Attack (Lv. 100)": "11,800",
-   "Defense (Lv. 100)": "10,600",
-   "HP (Lv. 100)": "311,700",
    "Energy at battle start": "0",
    "Energy regeneration per second": "30",
    "Movement speed": "300"
@@ -1889,7 +1784,6 @@ export const CHARACTERS = {
     ]
    }
   ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured. Kit text may predate the latest skill changes.",
   "fullName": "Leone Abbacchio"
  },
  "Lisa Lisa": {
@@ -1902,9 +1796,6 @@ export const CHARACTERS = {
    "Forced Displacement"
   ],
   "stats": {
-   "Attack (Lv. 100)": "18,500",
-   "Defense (Lv. 100)": "6,108",
-   "HP (Lv. 100)": "250,500",
    "Energy at battle start": "300",
    "Energy regeneration per second": "22",
    "Movement speed": "300"
@@ -1962,9 +1853,7 @@ export const CHARACTERS = {
     "text": "While in battle, all allies within 2 tiles restore 30 Energy/s.",
     "levels": []
    }
-  ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured.",
-  "oldStats": true
+  ]
  },
  "Mario Zucchero": {
   "rarity": "SR",
@@ -1974,9 +1863,6 @@ export const CHARACTERS = {
    "Crowd Control"
   ],
   "stats": {
-   "Attack (Lv. 100)": "19,600",
-   "Defense (Lv. 100)": "6,896",
-   "HP (Lv. 100)": "254,700",
    "Energy at battle start": "400",
    "Energy regeneration per second": "22",
    "Movement speed": "300"
@@ -2028,8 +1914,7 @@ export const CHARACTERS = {
      "60%."
     ]
    }
-  ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured. Kit text may predate the latest skill changes."
+  ]
  },
  "Melone": {
   "rarity": "SR",
@@ -2039,9 +1924,6 @@ export const CHARACTERS = {
    "Self Growth"
   ],
   "stats": {
-   "Attack (Lv. 100)": "19,900",
-   "Defense (Lv. 100)": "6,796",
-   "HP (Lv. 100)": "250,900",
    "Energy at battle start": "400",
    "Energy regeneration per second": "25",
    "Movement speed": "300"
@@ -2093,8 +1975,7 @@ export const CHARACTERS = {
      "20%."
     ]
    }
-  ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured. Kit text may predate the latest skill changes."
+  ]
  },
  "Ndoul": {
   "rarity": "SR",
@@ -2105,9 +1986,6 @@ export const CHARACTERS = {
    "Reveal Stealth"
   ],
   "stats": {
-   "Attack (Lv. 100)": "20,300",
-   "Defense (Lv. 100)": "6,695",
-   "HP (Lv. 100)": "247,100",
    "Energy at battle start": "400",
    "Energy regeneration per second": "22",
    "Movement speed": "200"
@@ -2160,7 +2038,6 @@ export const CHARACTERS = {
     ]
    }
   ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured. Kit text may predate the latest skill changes.",
   "fullName": "N'doul"
  },
  "Narancia": {
@@ -2172,9 +2049,6 @@ export const CHARACTERS = {
    "Reveal Stealth"
   ],
   "stats": {
-   "Attack (Lv. 100)": "18,800",
-   "Defense (Lv. 100)": "6,565",
-   "HP (Lv. 100)": "246,200",
    "Energy at battle start": "400",
    "Energy regeneration per second": "15",
    "Movement speed": "300"
@@ -2233,8 +2107,6 @@ export const CHARACTERS = {
     "levels": []
    }
   ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured.",
-  "oldStats": true,
   "fullName": "Narancia Ghirga"
  },
  "Old Joseph": {
@@ -2246,9 +2118,6 @@ export const CHARACTERS = {
    "Reveal Stealth"
   ],
   "stats": {
-   "Attack (Lv. 100)": "17,800",
-   "Defense (Lv. 100)": "7,201",
-   "HP (Lv. 100)": "254,700",
    "Energy at battle start": "600",
    "Energy regeneration per second": "22",
    "Movement speed": "300"
@@ -2301,7 +2170,6 @@ export const CHARACTERS = {
     ]
    }
   ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured. Kit text may predate the latest skill changes.",
   "fullName": "Joseph Joestar (Old)"
  },
  "Pet Shop": {
@@ -2314,9 +2182,6 @@ export const CHARACTERS = {
    "Frostbite"
   ],
   "stats": {
-   "Attack (Lv. 100)": "18,900",
-   "Defense (Lv. 100)": "6,517",
-   "HP (Lv. 100)": "244,300",
    "Energy at battle start": "400",
    "Energy regeneration per second": "15",
    "Movement speed": "300"
@@ -2374,9 +2239,7 @@ export const CHARACTERS = {
     "text": "While in battle, all Chilled enemies lose 20 Energy per second.",
     "levels": []
    }
-  ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured.",
-  "oldStats": true
+  ]
  },
  "Speedwagon": {
   "rarity": "SR",
@@ -2387,9 +2250,6 @@ export const CHARACTERS = {
    "Energy Restoration"
   ],
   "stats": {
-   "Attack (Lv. 100)": "17,400",
-   "Defense (Lv. 100)": "6,946",
-   "HP (Lv. 100)": "252,300",
    "Energy at battle start": "400",
    "Energy regeneration per second": "15",
    "Movement speed": "300"
@@ -2442,7 +2302,6 @@ export const CHARACTERS = {
     ]
    }
   ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured. Kit text may predate the latest skill changes.",
   "fullName": "Robert E. O. Speedwagon"
  },
  "Stroheim": {
@@ -2453,9 +2312,6 @@ export const CHARACTERS = {
    "Forced Displacement"
   ],
   "stats": {
-   "Attack (Lv. 100)": "11,800",
-   "Defense (Lv. 100)": "10,100",
-   "HP (Lv. 100)": "302,700",
    "Energy at battle start": "0",
    "Energy regeneration per second": "20",
    "Movement speed": "300"
@@ -2508,7 +2364,6 @@ export const CHARACTERS = {
     ]
    }
   ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured. Kit text may predate the latest skill changes.",
   "fullName": "Rudol von Stroheim"
  },
  "Santviento": {
@@ -2519,9 +2374,6 @@ export const CHARACTERS = {
    "Area Damage"
   ],
   "stats": {
-   "Attack (Lv. 100)": "11,500",
-   "Defense (Lv. 100)": "10,400",
-   "HP (Lv. 100)": "310,200",
    "Energy at battle start": "200",
    "Energy regeneration per second": "26",
    "Movement speed": "300"
@@ -2574,8 +2426,7 @@ export const CHARACTERS = {
     ],
     "note": "We assume the interval is 2 s at every level, because most healing in the game works per 2 s. [Assumption]"
    }
-  ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured. Kit text may predate the latest skill changes."
+  ]
  },
  "Secco": {
   "rarity": "SSR",
@@ -2585,9 +2436,6 @@ export const CHARACTERS = {
    "Crowd Control"
   ],
   "stats": {
-   "Attack (Lv. 100)": "18,300",
-   "Defense (Lv. 100)": "6,536",
-   "HP (Lv. 100)": "259,100",
    "Energy at battle start": "200",
    "Energy regeneration per second": "30",
    "Movement speed": "300"
@@ -2645,9 +2493,7 @@ export const CHARACTERS = {
     "text": "Takes 20% less damage while inside his Ultimate.",
     "levels": []
    }
-  ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured.",
-  "oldStats": true
+  ]
  },
  "Sportsmaxx": {
   "rarity": "SR",
@@ -2658,9 +2504,6 @@ export const CHARACTERS = {
    "Damage Amplification"
   ],
   "stats": {
-   "Attack (Lv. 100)": "18,900",
-   "Defense (Lv. 100)": "6,586",
-   "HP (Lv. 100)": "261,300",
    "Energy at battle start": "200",
    "Energy regeneration per second": "28",
    "Movement speed": "300"
@@ -2713,7 +2556,6 @@ export const CHARACTERS = {
     ]
    }
   ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured. Kit text may predate the latest skill changes.",
   "fullName": "Sports Maxx"
  },
  "Tarukus": {
@@ -2724,9 +2566,6 @@ export const CHARACTERS = {
    "Crowd Control"
   ],
   "stats": {
-   "Attack (Lv. 100)": "18,000",
-   "Defense (Lv. 100)": "6,183",
-   "HP (Lv. 100)": "253,700",
    "Energy at battle start": "300",
    "Energy regeneration per second": "30",
    "Movement speed": "300"
@@ -2778,8 +2617,7 @@ export const CHARACTERS = {
      "20%."
     ]
    }
-  ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured. Kit text may predate the latest skill changes."
+  ]
  },
  "Tonio Trendy": {
   "rarity": "SR",
@@ -2790,9 +2628,6 @@ export const CHARACTERS = {
    "Energy Restoration"
   ],
   "stats": {
-   "Attack (Lv. 100)": "19,000",
-   "Defense (Lv. 100)": "7,944",
-   "HP (Lv. 100)": "284,300",
    "Energy at battle start": "400",
    "Energy regeneration per second": "25",
    "Movement speed": "300"
@@ -2846,8 +2681,7 @@ export const CHARACTERS = {
     ],
     "note": "[Assumption]"
    }
-  ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured. Kit text may predate the latest skill changes."
+  ]
  },
  "Vivano Westwood": {
   "rarity": "SR",
@@ -2858,9 +2692,6 @@ export const CHARACTERS = {
    "Burn"
   ],
   "stats": {
-   "Attack (Lv. 100)": "18,400",
-   "Defense (Lv. 100)": "6,512",
-   "HP (Lv. 100)": "258,100",
    "Energy at battle start": "300",
    "Energy regeneration per second": "25",
    "Movement speed": "300"
@@ -2912,8 +2743,7 @@ export const CHARACTERS = {
      "after 1 skill, 440%."
     ]
    }
-  ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured. Kit text may predate the latest skill changes."
+  ]
  },
  "Will. A. Zeppeli": {
   "rarity": "SSR",
@@ -2923,9 +2753,6 @@ export const CHARACTERS = {
    "Energy Restoration"
   ],
   "stats": {
-   "Attack (Lv. 100)": "17,000",
-   "Defense (Lv. 100)": "7,108",
-   "HP (Lv. 100)": "258,200",
    "Energy at battle start": "600",
    "Energy regeneration per second": "15",
    "Movement speed": "300"
@@ -2984,8 +2811,6 @@ export const CHARACTERS = {
     "levels": []
    }
   ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured.",
-  "oldStats": true,
   "fullName": "Will A. Zeppeli"
  },
  "Anjuro": {
@@ -2996,9 +2821,6 @@ export const CHARACTERS = {
    "Debuff"
   ],
   "stats": {
-   "Attack (Lv. 100)": "16,700",
-   "Defense (Lv. 100)": "5,697",
-   "HP (Lv. 100)": "214,900",
    "Energy at battle start": "400",
    "Energy regeneration per second": "15",
    "Movement speed": "300"
@@ -3051,7 +2873,6 @@ export const CHARACTERS = {
     ]
    }
   ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured. Kit text may predate the latest skill changes.",
   "fullName": "Anjuro Katagiri"
  },
  "Blueford": {
@@ -3063,9 +2884,6 @@ export const CHARACTERS = {
    "Defense Reduction"
   ],
   "stats": {
-   "Attack (Lv. 100)": "19,900",
-   "Defense (Lv. 100)": "6,362",
-   "HP (Lv. 100)": "266,000",
    "Energy at battle start": "300",
    "Energy regeneration per second": "28",
    "Movement speed": "300"
@@ -3117,8 +2935,7 @@ export const CHARACTERS = {
      "8."
     ]
    }
-  ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured. Kit text may predate the latest skill changes."
+  ]
  },
  "Gwess": {
   "rarity": "R",
@@ -3128,9 +2945,6 @@ export const CHARACTERS = {
    "Crowd Control"
   ],
   "stats": {
-   "Attack (Lv. 100)": "18,500",
-   "Defense (Lv. 100)": "5,977",
-   "HP (Lv. 100)": "216,300",
    "Energy at battle start": "400",
    "Energy regeneration per second": "24",
    "Movement speed": "300"
@@ -3182,8 +2996,7 @@ export const CHARACTERS = {
      "80%. Unclear whether the 10 s start when Shrunken is applied (then effectively 5 s) or after it ends; to be tested."
     ]
    }
-  ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured. Kit text may predate the latest skill changes."
+  ]
  },
  "Leaky Eye Luca": {
   "rarity": "R",
@@ -3193,9 +3006,6 @@ export const CHARACTERS = {
    "Burst Damage"
   ],
   "stats": {
-   "Attack (Lv. 100)": "16,300",
-   "Defense (Lv. 100)": "5,804",
-   "HP (Lv. 100)": "231,300",
    "Energy at battle start": "200",
    "Energy regeneration per second": "30",
    "Movement speed": "300"
@@ -3247,8 +3057,7 @@ export const CHARACTERS = {
      "3."
     ]
    }
-  ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured. Kit text may predate the latest skill changes."
+  ]
  },
  "Maria": {
   "rarity": "R",
@@ -3259,9 +3068,6 @@ export const CHARACTERS = {
    "Damage Amplification"
   ],
   "stats": {
-   "Attack (Lv. 100)": "15,100",
-   "Defense (Lv. 100)": "6,493",
-   "HP (Lv. 100)": "236,100",
    "Energy at battle start": "400",
    "Energy regeneration per second": "15",
    "Movement speed": "300"
@@ -3314,7 +3120,6 @@ export const CHARACTERS = {
     ]
    }
   ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured. Kit text may predate the latest skill changes.",
   "fullName": "Mariah"
  },
  "Pesci": {
@@ -3326,9 +3131,6 @@ export const CHARACTERS = {
    "Forced Displacement"
   ],
   "stats": {
-   "Attack (Lv. 100)": "15,000",
-   "Defense (Lv. 100)": "6,493",
-   "HP (Lv. 100)": "232,800",
    "Energy at battle start": "0",
    "Energy regeneration per second": "20",
    "Movement speed": "300"
@@ -3386,9 +3188,7 @@ export const CHARACTERS = {
     "text": "Immune to crowd control for the first 5 s of battle.",
     "levels": []
    }
-  ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured.",
-  "oldStats": true
+  ]
  },
  "Rubber Soul": {
   "rarity": "R",
@@ -3398,9 +3198,6 @@ export const CHARACTERS = {
    "Area Damage"
   ],
   "stats": {
-   "Attack (Lv. 100)": "10,200",
-   "Defense (Lv. 100)": "9,007",
-   "HP (Lv. 100)": "281,400",
    "Energy at battle start": "0",
    "Energy regeneration per second": "30",
    "Movement speed": "300"
@@ -3453,8 +3250,7 @@ export const CHARACTERS = {
      "50%."
     ]
    }
-  ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured. Kit text may predate the latest skill changes."
+  ]
  },
  "Sale": {
   "rarity": "R",
@@ -3464,9 +3260,6 @@ export const CHARACTERS = {
    "Counterattack"
   ],
   "stats": {
-   "Attack (Lv. 100)": "17,800",
-   "Defense (Lv. 100)": "5,716",
-   "HP (Lv. 100)": "206,800",
    "Energy at battle start": "0",
    "Energy regeneration per second": "20",
    "Movement speed": "300"
@@ -3518,8 +3311,7 @@ export const CHARACTERS = {
      "10 s."
     ]
    }
-  ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured. Kit text may predate the latest skill changes."
+  ]
  },
  "Shigechiyo": {
   "rarity": "R",
@@ -3529,9 +3321,6 @@ export const CHARACTERS = {
    "Debuff"
   ],
   "stats": {
-   "Attack (Lv. 100)": "16,800",
-   "Defense (Lv. 100)": "5,697",
-   "HP (Lv. 100)": "213,300",
    "Energy at battle start": "400",
    "Energy regeneration per second": "15",
    "Movement speed": "300"
@@ -3584,7 +3373,6 @@ export const CHARACTERS = {
     ]
    }
   ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured. Kit text may predate the latest skill changes.",
   "fullName": "Shigekiyo Yangu"
  },
  "Squalo": {
@@ -3596,9 +3384,6 @@ export const CHARACTERS = {
    "Forced Displacement"
   ],
   "stats": {
-   "Attack (Lv. 100)": "18,800",
-   "Defense (Lv. 100)": "6,073",
-   "HP (Lv. 100)": "222,800",
    "Energy at battle start": "400",
    "Energy regeneration per second": "15",
    "Movement speed": "300"
@@ -3650,8 +3435,7 @@ export const CHARACTERS = {
      "3 tiles."
     ]
    }
-  ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured. Kit text may predate the latest skill changes."
+  ]
  },
  "Straizo": {
   "rarity": "R",
@@ -3661,9 +3445,6 @@ export const CHARACTERS = {
    "Burst Damage"
   ],
   "stats": {
-   "Attack (Lv. 100)": "22,900",
-   "Defense (Lv. 100)": "6,656",
-   "HP (Lv. 100)": "235,400",
    "Energy at battle start": "600",
    "Energy regeneration per second": "15",
    "Movement speed": "300"
@@ -3715,8 +3496,7 @@ export const CHARACTERS = {
      "30%, 80."
     ]
    }
-  ],
-  "statsNote": "Lv. 100 values: Hideout Gacha, 2026-11-09. Reference for comparing characters, not measured. Kit text may predate the latest skill changes."
+  ]
  },
  "Dio": {
   "rarity": "SSR",
@@ -3726,7 +3506,7 @@ export const CHARACTERS = {
    "Burst Damage"
   ],
   "stats": {},
-  "statsNote": "Kit from in-game text. Base stats not yet known.",
+  "statsNote": "Kit from in-game text.",
   "kit": [
    {
     "slot": "Ultimate",
@@ -3791,7 +3571,7 @@ export const CHARACTERS = {
    "Self Heal"
   ],
   "stats": {},
-  "statsNote": "In-game name: Cool Ice · Stand: Cream. Base stats not yet known.",
+  "statsNote": "In-game name: Cool Ice · Stand: Cream.",
   "kit": [
    {
     "slot": "Ultimate",

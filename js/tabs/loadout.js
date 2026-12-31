@@ -1,12 +1,16 @@
-import { state, save, usedIn, reset } from "../core/team.js?v=42";
-import { CHARACTERS } from "../characters.js?v=42";
-import { TEAMS, ROLES } from "../config.js?v=42";
+import { state, save, usedIn, reset } from "../core/team.js?v=50";
+import { baseStatValues } from "../core/stats.js";
+import { CHARACTERS } from "../characters.js?v=50";
+import { TEAMS, ROLES } from "../config.js?v=50";
 
 const $ = (id) => document.getElementById(id);
 const slug = (n) => n.toLowerCase().replace(/[^a-z0-9]/g, "");
 const roleOf = (c) => Object.keys(ROLES).find((r) => ROLES[r].includes(c));
 const num = (v) => Math.round(v).toLocaleString("en-US");
-const baseStats = (c) => ["Attack", "Defense", "HP"].map((n) => Number((CHARACTERS[c]?.stats[`${n} (Lv. 100)`] || "").replace(/,/g, "")) || 0);
+const baseStats = (c) => {
+  const v = baseStatValues(c);
+  return [v.atk, v.def, v.hp];
+};
 
 const team = () => state.teams[state.active];
 
@@ -24,7 +28,6 @@ function card(m, i) {
       ${[["Base", base], ["Scenes", flat[0]], ["Badges", flat[1]], ["Sum", base.map((v, k) => v + flat[0][k] + flat[1][k])]]
         .map(([n, row]) => `<tr><td>${n}</td>${row.map((v) => `<td class="num">${v ? num(v) : "–"}</td>`).join("")}</tr>`).join("")}</tbody></table>
     ${m.char && !base[0] ? `<p class="card-note">No base stats known for this character: Sum holds gear only.</p>` : ""}
-    ${CHARACTERS[m.char]?.oldStats ? `<p class="card-note">⚠ Base stats from before the SSR upgrade.</p>` : ""}
     ${block("Scenes", m.scenes, "scenes")}${block("Badges", m.badges, "badges")}</div>`;
 }
 

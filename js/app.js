@@ -1,21 +1,21 @@
-import { EVENT_DATA } from "./data.js?v=42";
-import { EVENT_META, STAGE_CONFIG } from "./config.js?v=42";
-import { renderOverview } from "./tabs/overview.js?v=42";
-import { renderStages } from "./tabs/stages.js?v=42";
-import { renderMeta } from "./tabs/meta.js?v=42";
-import { renderLeaderboard, renderRuns } from "./tabs/tables.js?v=42";
+import { EVENT_DATA } from "./data.js?v=50";
+import { EVENT_META, STAGE_CONFIG } from "./config.js?v=50";
+import { renderOverview } from "./tabs/overview.js?v=50";
+import { renderStages } from "./tabs/stages.js?v=50";
+import { renderMeta } from "./tabs/meta.js?v=50";
+import { renderLeaderboard, renderRuns } from "./tabs/tables.js?v=50";
 
-import { renderFinder } from "./tabs/finder.js?v=42";
+import { renderFinder } from "./tabs/finder.js?v=50";
 
-import { renderCharacters } from "./tabs/characters.js?v=42";
+import { renderCharacters } from "./tabs/characters.js?v=50";
 
-import { renderScenes } from "./tabs/scenes.js?v=42";
+import { renderScenes } from "./tabs/scenes.js?v=50";
 
-import { renderBadges } from "./tabs/badges.js?v=42";
+import { renderBadges } from "./tabs/badges.js?v=50";
 
-import { renderLoadout } from "./tabs/loadout.js?v=42";
+import { renderLoadout } from "./tabs/loadout.js?v=50";
 
-import { state } from "./core/team.js?v=42";
+import { state } from "./core/team.js?v=50";
 
 // Init static metadata
 document.getElementById("page-title").textContent = EVENT_META.title;

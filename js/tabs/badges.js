@@ -1,5 +1,5 @@
-import { provide, sendBar } from "../core/team.js?v=42";
-import { EFFECTS, SHOP_GEMS } from "./effects.js?v=42";
+import { provide, sendBar } from "../core/team.js?v=50";
+import { EFFECTS, SHOP_GEMS } from "./effects.js?v=50";
 const $ = (id) => document.getElementById(id);
 // Legendary and Epic: 1st effect | 2nd effect | blue effect. Rare: blue effect only.
 const BADGES = {

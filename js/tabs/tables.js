@@ -1,6 +1,6 @@
-import { EVENT_DATA } from "../data.js?v=42";
-import { STAGE_CONFIG } from "../config.js?v=42";
-import { fmtNum, fmtShort } from "../core/format.js?v=42";
+import { EVENT_DATA } from "../data.js?v=50";
+import { STAGE_CONFIG } from "../config.js?v=50";
+import { fmtNum, fmtShort } from "../core/format.js?v=50";
 
 const MEDAL_ICONS = [
   { rank: 1, icon: "👑", cls: "medal-gold", label: "1. Platz" },
